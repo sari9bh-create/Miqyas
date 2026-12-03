@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="luxury"], [data-theme="luxury"] *));
+
+/* =====================================================================
+   1. SUMU THEME PALETTES & DESIGN TOKENS (classic | luxury | vibrant)
+   ===================================================================== */
+:root,
+[data-theme="classic"] {
+  --bg-canvas: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-muted: #edf1f6;
+  --bg-flash: linear-gradient(135deg, #091124 0%, #132238 55%, #0b172a 100%);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --brand-50: #ecfdf5;
+  --brand-100: #d1fae5;
+  --brand-500: #059669;
+  --brand-600: #047857;
+  --brand-700: #065f46;
+  --accent-secondary: #d4af37;
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 22px 50px -12px rgba(15, 23, 42, 0.18);
+  --sumu-radius: 24px;
+  --sumu-radius-sm: 14px;
+}
+
+[data-theme="luxury"] {
+  --bg-canvas: #08080b;
+  --bg-surface: #121218;
+  --bg-muted: #1c1c26;
+  --bg-flash: linear-gradient(135deg, #16120c 0%, #261f14 55%, #110e09 100%);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(212, 175, 55, 0.16);
+  --border-strong: rgba(212, 175, 55, 0.30);
+  --brand-50: rgba(212, 175, 55, 0.14);
+  --brand-100: rgba(212, 175, 55, 0.24);
+  --brand-500: #d4af37;
+  --brand-600: #b89320;
+  --brand-700: #937414;
+  --accent-secondary: #f5d061;
+  --glass-bg: rgba(18, 18, 24, 0.92);
+  --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-float: 0 24px 55px -12px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="vibrant"] {
+  --bg-canvas: #f7f6fd;
+  --bg-surface: #ffffff;
+  --bg-muted: #f0effc;
+  --bg-flash: linear-gradient(135deg, #24104d 0%, #3b177a 55%, #1b0c3b 100%);
+  --text-primary: #140f2d;
+  --text-secondary: #43386b;
+  --text-muted: #6e6496;
+  --border-subtle: rgba(109, 40, 217, 0.10);
+  --border-strong: rgba(109, 40, 217, 0.22);
+  --brand-50: #f5f3ff;
+  --brand-100: #ede9fe;
+  --brand-500: #7c3aed;
+  --brand-600: #6d28d9;
+  --brand-700: #5b21b6;
+  --accent-secondary: #ec4899;
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --shadow-card: 0 10px 28px -8px rgba(109, 40, 217, 0.09);
+  --shadow-float: 0 20px 45px -12px rgba(91, 33, 182, 0.18);
+}
+
+/* =====================================================================
+   2. FLUID RESPONSIVE TYPOGRAPHY SCALE (Mobile-First Arabic RTL)
+   ===================================================================== */
+:root {
+  --fs-hero-title: clamp(1.38rem, 2.8vw + 0.64rem, 2.85rem);
+  --fs-hero-sub: clamp(0.8rem, 0.42vw + 0.66rem, 1.02rem);
+  --fs-sec-title: clamp(1.02rem, 1.05vw + 0.68rem, 1.58rem);
+  --fs-sec-sub: clamp(0.75rem, 0.28vw + 0.64rem, 0.9rem);
+  --fs-card-title: clamp(0.8rem, 0.25vw + 0.7rem, 0.96rem);
+  --fs-price-lg: clamp(0.88rem, 0.38vw + 0.74rem, 1.14rem);
+  --fs-body: clamp(0.82rem, 0.24vw + 0.71rem, 0.94rem);
+  --fs-micro: clamp(0.68rem, 0.14vw + 0.62rem, 0.78rem);
+  --font-display: 'Cairo', 'Tajawal', sans-serif;
+  --font-sans: 'Tajawal', 'Cairo', sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.t-hero-title {
+  font-size: var(--fs-hero-title);
+  line-height: 1.24;
+  text-wrap: balance;
+}
+
+.t-hero-sub {
+  font-size: var(--fs-hero-sub);
+  line-height: 1.6;
+}
+
+.t-sec-title {
+  font-size: var(--fs-sec-title);
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.t-sec-sub {
+  font-size: var(--fs-sec-sub);
+  line-height: 1.5;
+}
+
+.t-card-title {
+  font-size: var(--fs-card-title);
+  line-height: 1.4;
+}
+
+.t-price-lg {
+  font-size: var(--fs-price-lg);
+  line-height: 1.22;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-body {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.t-micro {
+  font-size: var(--fs-micro);
+  line-height: 1.38;
+}
+
+/* =====================================================================
+   3. BASE RESET & SURFACE UTILITIES
+   ===================================================================== */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  transition: background-color 0.28s ease, color 0.28s ease;
+  overflow-x: clip;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sumu-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--sumu-radius);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.story-ring {
+  background: linear-gradient(135deg, var(--brand-500), #f59e0b, #ec4899);
+  padding: 2px;
+}
+
+/* =====================================================================
+   4. RTL ANNOUNCEMENT TICKER, OVERLAYS & MOTION
+   ===================================================================== */
+@keyframes sumuTickerRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.sumu-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: sumuTickerRtl var(--ticker-duration, 24s) linear infinite;
+}
+
+.sumu-ticker-wrapper:hover .sumu-ticker-track.pause-on-hover,
+.sumu-ticker-wrapper:focus-within .sumu-ticker-track.pause-on-hover {
+  animation-play-state: paused;
+}
+
+@keyframes subtleKenBurns {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.reel-ambient {
+  animation: subtleKenBurns 11s ease-in-out infinite;
+}
+
+@keyframes sumuFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.sumu-overlay-enter {
+  animation: sumuFadeSlideIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sumuHeartBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.35);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.18);
+  }
+  45% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  72% {
+    opacity: 0.95;
+    transform: translate3d(0, -4px, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(1.32);
+  }
+}
+
+.sumu-heart-burst {
+  animation: sumuHeartBurst 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sumu-ticker-track,
+  .reel-ambient,
+  .sumu-overlay-enter,
+  .sumu-heart-burst {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* =====================================================================
+   5. VIDEO FEED SNAP SCROLL (TikTok / Reels Vertical Experience)
+   ===================================================================== */
+.sumu-video-feed {
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+}
+
+.sumu-video-slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

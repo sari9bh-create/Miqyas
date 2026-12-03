@@ -1,0 +1,6 @@
+{
+  "name": "ثيم سُمو | SUMU Salla Twilight React Theme",
+  "description": "ثيم متجر احترافي متوافق مع بنية Salla Twilight React Theme الرسمية، يدعم البنر الرئيسي الذكي (صورة/فيديو)، نظام التسوق بالفيديو، شريط الإعلانات المزدوج، والهوية البصرية الفاخرة لمتاجر سلة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

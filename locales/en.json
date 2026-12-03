@@ -1,0 +1,64 @@
+{
+  "theme": {
+    "name": "MEQYAS",
+    "tagline": "Luxury Storefront"
+  },
+  "common": {
+    "home": "Home",
+    "products": "Products",
+    "offers": "Offers",
+    "videos": "Shop by Video",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "search": "Search store",
+    "account": "Account",
+    "currency": "Currency",
+    "view_all": "View all",
+    "add_to_cart": "Add to cart",
+    "buy_now": "Buy now",
+    "quick_view": "Quick view",
+    "out_of_stock": "Out of stock",
+    "in_stock": "In stock",
+    "close": "Close",
+    "featured": "Featured",
+    "new_arrivals": "New arrivals",
+    "best_sellers": "Best sellers",
+    "recommended": "Featured selection",
+    "menu": "Menu",
+    "search_menu_placeholder": "Search products or categories..."
+  },
+  "hero": {
+    "unmute": "Unmute video",
+    "mute": "Mute video",
+    "prev_slide": "Previous slide",
+    "next_slide": "Next slide"
+  },
+  "videos": {
+    "page_title": "Shop by Video",
+    "page_subtitle": "Interactive shoppable video feed synced live with store catalog",
+    "shoppable_badge": "Shoppable",
+    "products_in_video": "Products in this video",
+    "select_options": "Choose options & add to cart",
+    "go_to_product": "View product page",
+    "empty": "No shoppable videos published yet"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is currently empty",
+    "back_to_shop": "Continue shopping",
+    "free_shipping_unlocked": "Free shipping unlocked",
+    "free_shipping_remaining": "Add {{amount}} more for free shipping",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "total": "Total",
+    "checkout": "Continue to Checkout",
+    "view_cart": "View Full Cart",
+    "coupon_placeholder": "Enter coupon code",
+    "apply_coupon": "Apply"
+  },
+  "bundle": {
+    "selected": "Selected",
+    "add_bundle": "Add Bundle to Cart",
+    "max_items": "Maximum 3 products per bundle"
+  }
+}

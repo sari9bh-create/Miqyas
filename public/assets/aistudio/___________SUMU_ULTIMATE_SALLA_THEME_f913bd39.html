@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثيم سُمو | SUMU ULTIMATE SALLA THEME — صفحة الهبوط والتجربة الحية</title>
+
+  <!-- Google Fonts: Cairo & Tajawal for Arabic RTL hierarchy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cairo', 'Tajawal', 'sans-serif'],
+            sans: ['Tajawal', 'Cairo', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. THEME PALETTES & SURFACE TOKENS
+       ===================================================================== */
+    :root, [data-theme="classic"] {
+      --bg-canvas: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-muted: #edf1f6;
+      --bg-flash: linear-gradient(135deg, #091124 0%, #132238 55%, #0b172a 100%);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --brand-50: #ecfdf5;
+      --brand-100: #d1fae5;
+      --brand-500: #059669;
+      --brand-600: #047857;
+      --brand-700: #065f46;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 22px 50px -12px rgba(15, 23, 42, 0.18);
+    }
+
+    [data-theme="luxury"] {
+      --bg-canvas: #08080b;
+      --bg-surface: #121218;
+      --bg-muted: #1c1c26;
+      --bg-flash: linear-gradient(135deg, #16120c 0%, #261f14 55%, #110e09 100%);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(212, 175, 55, 0.16);
+      --border-strong: rgba(212, 175, 55, 0.30);
+      --brand-50: rgba(212, 175, 55, 0.14);
+      --brand-100: rgba(212, 175, 55, 0.24);
+      --brand-500: #d4af37;
+      --brand-600: #b89320;
+      --brand-700: #937414;
+      --glass-bg: rgba(18, 18, 24, 0.88);
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --shadow-float: 0 24px 55px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    [data-theme="vibrant"] {
+      --bg-canvas: #f7f6fd;
+      --bg-surface: #ffffff;
+      --bg-muted: #f0effc;
+      --bg-flash: linear-gradient(135deg, #24104d 0%, #3b177a 55%, #1b0c3b 100%);
+      --text-primary: #140f2d;
+      --text-secondary: #43386b;
+      --text-muted: #6e6496;
+      --border-subtle: rgba(109, 40, 217, 0.10);
+      --border-strong: rgba(109, 40, 217, 0.22);
+      --brand-50: #f5f3ff;
+      --brand-100: #ede9fe;
+      --brand-500: #7c3aed;
+      --brand-600: #6d28d9;
+      --brand-700: #5b21b6;
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --shadow-card: 0 10px 28px -8px rgba(109, 40, 217, 0.09);
+      --shadow-float: 0 20px 45px -12px rgba(91, 33, 182, 0.18);
+    }
+
+    /* =====================================================================
+       2. FLUID CLAMP() TYPOGRAPHY SCALE (360px+ MOBILE -> DESKTOP)
+       ===================================================================== */
+    :root {
+      --fs-hero-title: clamp(1.3rem, 2.7vw + 0.72rem, 2.55rem);
+      --fs-hero-sub: clamp(0.78rem, 0.45vw + 0.65rem, 1rem);
+      --fs-sec-title: clamp(1.05rem, 1.15vw + 0.78rem, 1.6rem);
+      --fs-sec-sub: clamp(0.72rem, 0.35vw + 0.62rem, 0.9rem);
+      --fs-card-title: clamp(0.8rem, 0.35vw + 0.68rem, 0.98rem);
+      --fs-price-lg: clamp(0.92rem, 0.5vw + 0.74rem, 1.18rem);
+      --fs-body: clamp(0.78rem, 0.3vw + 0.68rem, 0.94rem);
+      --fs-micro: clamp(0.65rem, 0.2vw + 0.58rem, 0.76rem);
+    }
+
+    .t-hero-title { font-size: var(--fs-hero-title); line-height: 1.22; }
+    .t-hero-sub { font-size: var(--fs-hero-sub); line-height: 1.55; }
+    .t-sec-title { font-size: var(--fs-sec-title); line-height: 1.3; }
+    .t-sec-sub { font-size: var(--fs-sec-sub); line-height: 1.48; }
+    .t-card-title { font-size: var(--fs-card-title); line-height: 1.35; }
+    .t-price-lg { font-size: var(--fs-price-lg); line-height: 1.2; }
+    .t-body { font-size: var(--fs-body); line-height: 1.55; }
+    .t-micro { font-size: var(--fs-micro); line-height: 1.35; }
+
+    /* =====================================================================
+       3. BASE RESET & ZERO HORIZONTAL OVERFLOW GUARD
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: var(--fs-body);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: clip;
+      width: 100%;
+    }
+
+    .sumu-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =====================================================================
+       4. FULL-BLEED HERO STAGE ("الواجهة") FROM y=0 BEHIND OVERLAY HEADER
+       ===================================================================== */
+    .sumu-hero-stage {
+      position: relative;
+      width: 100%;
+      min-height: 500px;
+      height: clamp(490px, 76vh, 660px);
+      overflow: hidden;
+      background-color: #0b111e;
+    }
+
+    .sumu-hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    /* Overlay Header sits cleanly over the top of the hero image from y=0 */
+    .hero-overlay-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      transition: color 0.3s ease;
+    }
+
+    .hero-overlay-header.tone-light {
+      color: #ffffff;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-overlay-header.tone-dark {
+      color: #090d16;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Centered editorial brand emblem ("الشعار") over hero like reference 59780.png */
+    .hero-center-brand {
+      position: absolute;
+      top: clamp(72px, 12vh, 108px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+      transition: color 0.3s ease;
+    }
+
+    .hero-center-brand.tone-light {
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+    }
+
+    .hero-center-brand.tone-dark {
+      color: #090d16;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.92);
+    }
+
+    /* Frameless / abstract icon-only controls */
+    .frameless-icon-btn {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .frameless-icon-btn:hover { opacity: 0.78; }
+    .frameless-icon-btn:active { transform: scale(0.92); }
+
+    /* =====================================================================
+       5. SCROLL-TRIGGERED STICKY COMPACT HEADER ("البنر الأساسي" + الشعار)
+       ===================================================================== */
+    .sticky-compact-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      transform: translateY(-110%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background-color 0.3s ease;
+      backdrop-filter: blur(14px);
+      background-color: var(--glass-bg);
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .sticky-compact-header.active {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .currency-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 190px;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-float);
+      z-index: 85;
+      padding: 6px;
+      text-shadow: none;
+    }
+
+    .story-ring {
+      background: linear-gradient(135deg, var(--brand-500), #f59e0b, #ec4899);
+      padding: 2px;
+    }
+
+    @keyframes subtleKenBurns {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .reel-ambient { animation: subtleKenBurns 11s ease-in-out infinite; }
+
+    @keyframes likePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+    .like-pop { animation: likePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    /* Overlays, Drawers & Modals */
+    .sumu-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 65;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .sumu-backdrop.active { opacity: 1; pointer-events: auto; }
+
+    .sumu-drawer {
+      position: fixed;
+      z-index: 75;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-float);
+    }
+
+    @media (max-width: 767px) {
+      .sumu-drawer {
+        bottom: 0; left: 0; right: 0;
+        max-height: 89dvh;
+        border-top-left-radius: 26px; border-top-right-radius: 26px;
+        transform: translateY(108%);
+        border-top: 1px solid var(--border-strong);
+      }
+      .sumu-drawer.active { transform: translateY(0); }
+    }
+
+    @media (min-width: 768px) {
+      .sumu-drawer {
+        top: 0; bottom: 0; left: 0;
+        width: min(430px, 92vw);
+        transform: translateX(-108%);
+        border-right: 1px solid var(--border-strong);
+      }
+      .sumu-drawer.active { transform: translateX(0); }
+    }
+
+    .sumu-modal {
+      position: fixed;
+      z-index: 80;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+    }
+
+    @media (max-width: 767px) {
+      .sumu-modal {
+        bottom: 0; left: 0; right: 0;
+        border-top-left-radius: 26px; border-top-right-radius: 26px;
+        max-height: 90dvh; overflow-y: auto;
+        transform: translateY(108%);
+      }
+      .sumu-modal.active { transform: translateY(0); }
+    }
+
+    @media (min-width: 768px) {
+      .sumu-modal {
+        top: 50%; left: 50%;
+        width: min(580px, 92vw); max-height: 88vh; overflow-y: auto;
+        border-radius: 26px;
+        transform: translate(-50%, -46%) scale(0.95);
+        opacity: 0; pointer-events: none;
+      }
+      .sumu-modal.active {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1; pointer-events: auto;
+      }
+    }
+
+    .sumu-toast {
+      position: fixed;
+      top: 76px; left: 50%;
+      transform: translate(-50%, -16px);
+      z-index: 95;
+      opacity: 0; pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sumu-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body data-theme="classic">
+
+  <!-- Toast Notification -->
+  <div id="sumuToast" class="sumu-toast bg-slate-950/95 text-white px-4 py-2 rounded-full shadow-2xl flex items-center gap-2 t-micro font-bold border border-white/15 max-w-[92vw]">
+    <span class="w-4 h-4 rounded-full bg-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
+      <i data-lucide="check" class="w-3 h-3"></i>
+    </span>
+    <span id="sumuToastMsg">تم التحديث بنجاح</span>
+  </div>
+
+  <!-- =====================================================================
+       1. FULL-BLEED HERO STAGE ("الواجهة") FROM y=0 BEHIND OVERLAY HEADER
+       ===================================================================== -->
+  <section id="heroStageSection" class="sumu-hero-stage" aria-label="الواجهة الرئيسية لثيم سُمو">
+
+    <!-- Transparent / Glass Overlay Header directly over Hero Image -->
+    <header id="heroOverlayHeader" class="hero-overlay-header tone-light">
+      <!-- Top Promo Strip -->
+      <div id="topPromoBar" class="py-1.5 px-3 backdrop-blur-md bg-black/35 border-b border-white/15 text-white">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 t-micro">
+          <div class="flex items-center justify-center sm:justify-start gap-1.5 flex-wrap w-full sm:w-auto">
+            <span class="px-2 py-0.5 rounded-full bg-white/15 font-extrabold">ثيم سُمو لسلة</span>
+            <span>أكواد خصم للتجار:</span>
+            <button onclick="copyPromoCode('SUMU50')" class="inline-flex items-center gap-1 bg-white text-slate-950 px-2 py-0.5 rounded-lg font-display font-black hover:bg-amber-200 active:scale-95 transition-all">
+              <span>SUMU50</span>
+              <i data-lucide="copy" class="w-2.5 h-2.5 text-slate-700"></i>
+            </button>
+            <button onclick="copyPromoCode('VIP20')" class="inline-flex items-center gap-1 bg-amber-300 text-slate-950 px-2 py-0.5 rounded-lg font-display font-black hover:bg-amber-200 active:scale-95 transition-all">
+              <span>VIP20</span>
+              <i data-lucide="copy" class="w-2.5 h-2.5 text-slate-800"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center sm:justify-end gap-2 w-full sm:w-auto">
+            <div class="hidden md:flex items-center gap-1 font-display font-bold" dir="ltr">
+              <span class="opacity-80 font-sans font-normal" dir="rtl">ينتهي العرض:</span>
+              <span id="promoH" class="bg-black/35 px-1.5 py-0.5 rounded">06</span>:
+              <span id="promoM" class="bg-black/35 px-1.5 py-0.5 rounded">44</span>:
+              <span id="promoS" class="bg-black/35 px-1.5 py-0.5 rounded">18</span>
+            </div>
+            <button onclick="openMerchantPanel()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-black/40 hover:bg-black/60 text-white border border-white/25 font-bold transition-all active:scale-95">
+              <i data-lucide="sliders-horizontal" class="w-3 h-3 text-amber-300"></i>
+              <span>لوحة تحكم التاجر</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Overlay Navigation Row -->
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <!-- Left/Start Quick Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-4 t-micro font-bold">
+          <a href="#roiSection" class="hover:opacity-75">مقارنة التحويل</a>
+          <a href="#liveStoreSection" class="hover:opacity-75">المعاينة الحية</a>
+          <a href="#pricingSection" class="hover:opacity-75">الباقات</a>
+          <a href="#faqSection" class="hover:opacity-75">الأسئلة الشائعة</a>
+        </nav>
+
+        <!-- Compact Brand Mark on Small Screens -->
+        <a href="#heroStageSection" class="lg:hidden font-display font-black t-card-title tracking-wide">سُمو | SUMU</a>
+
+        <!-- Frameless Icon-Only Mode Toggle + Flag/Currency + Wishlist + Cart -->
+        <div class="flex items-center gap-2 sm:gap-2.5 mr-auto lg:mr-0">
+          <div id="modeCurrencyControls" class="flex items-center gap-1.5 relative">
+            <button id="heroModeIconBtn" onclick="toggleLightDarkMode()" class="frameless-icon-btn w-8 h-8 flex items-center justify-center" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري">
+              <span id="heroModeIconSlot" class="flex items-center justify-center"></span>
+            </button>
+
+            <div class="relative">
+              <button id="heroCurrencyBtn" onclick="toggleCurrencyMenu(event)" class="frameless-icon-btn h-8 px-1.5 flex items-center gap-1 t-micro font-display font-extrabold" aria-label="اختيار الدولة والعملة">
+                <span id="heroFlagSpan" class="text-sm leading-none">🇸🇦</span>
+                <span id="heroCurrencySpan">SAR</span>
+                <i data-lucide="chevron-down" class="w-3 h-3 opacity-75"></i>
+              </button>
+
+              <div id="heroCurrencyMenu" class="currency-popover hidden">
+                <div id="heroCurrencyOptions" class="space-y-0.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openWishlistDrawer()" class="frameless-icon-btn relative w-8 h-8 flex items-center justify-center" aria-label="المفضلة">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+            <span id="heroWishBadge" class="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center" style="text-shadow: none;">2</span>
+          </button>
+
+          <button onclick="openCartDrawer()" class="frameless-icon-btn relative flex items-center gap-1.5 px-2 py-1 rounded-xl" aria-label="السلة">
+            <div class="relative">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span id="heroCartBadge" class="absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full text-[9px] font-bold text-slate-950 bg-amber-300 flex items-center justify-center" style="text-shadow: none;">2</span>
+            </div>
+            <span id="heroCartTotal" class="hidden sm:inline font-display font-extrabold t-micro">434.00 ر.س</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Brand Logo ("الشعار") over Hero Image -->
+    <div id="heroCenterBrand" class="hero-center-brand tone-light">
+      <span class="font-display font-black text-xl sm:text-3xl tracking-wider uppercase leading-none">SUMU</span>
+      <span class="text-[10px] sm:text-xs font-bold tracking-widest opacity-90">سُـمـو</span>
+    </div>
+
+    <!-- Hero Slides -->
+    <div id="heroSlidesList" class="w-full h-full relative">
+      <!-- Slide 1 (Dark editorial luxury -> light/white adaptive text & logo) -->
+      <div class="sumu-hero-slide absolute inset-0 transition-opacity duration-700 opacity-100" data-luminance="dark">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=85" crossorigin="anonymous" alt="واجهة ثيم سُمو العصرية لمتاجر سلة" onerror="this.src='https://placehold.co/1600x620/0f172a/ffffff?text=SUMU+SALLA+THEME'">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/45"></div>
+        <div class="absolute inset-0 flex items-end pb-12 sm:pb-16">
+          <div class="max-w-7xl w-full mx-auto px-4 sm:px-8">
+            <div class="max-w-xl text-white space-y-2 sm:space-y-3">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold backdrop-blur-md bg-white/15 border border-white/25">
+                <i data-lucide="sparkles" class="w-3 h-3 text-amber-300"></i> ثيم سُمو • تجربة تسوق متكاملة لسلة
+              </span>
+              <h1 class="font-display font-black t-hero-title">واجهة ترفع التحويل وتجعل متجرك أسرع على الجوال</h1>
+              <p class="t-hero-sub text-white/85">تصميم متجاوب بالكامل، فيديوهات تسوق قصيرة، وتجميع باقات ذكي لزيادة متوسط قيمة السلة.</p>
+              <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                <a href="#liveStoreSection" class="px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl font-bold t-micro sm:t-body text-slate-950 bg-white hover:bg-amber-100 active:scale-95 transition-all inline-flex items-center gap-1.5 shadow-lg">
+                  <span>استكشف المعاينة الحية</span>
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                </a>
+                <button onclick="openPlanOrderModal('pro')" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold t-micro sm:t-body text-white backdrop-blur-md bg-white/15 border border-white/30 hover:bg-white/25 transition-all">
+                  اطلب الثيم الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 (Bright minimalist studio -> dark/black adaptive text & logo) -->
+      <div class="sumu-hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none" data-luminance="light">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=85" crossorigin="anonymous" alt="تجربة سريعة ومرنة على مختلف الأجهزة" onerror="this.src='https://placehold.co/1600x620/f1f5f9/0f172a?text=SUMU+MOBILE+FIRST'">
+        <div class="absolute inset-0 bg-gradient-to-t from-white/90 via-white/40 to-white/45"></div>
+        <div class="absolute inset-0 flex items-end pb-12 sm:pb-16">
+          <div class="max-w-7xl w-full mx-auto px-4 sm:px-8">
+            <div class="max-w-xl text-slate-950 space-y-2 sm:space-y-3">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold backdrop-blur-md bg-white/75 border border-slate-900/15 text-slate-900">
+                <i data-lucide="zap" class="w-3 h-3 text-amber-600"></i> تكيّف تلقائي للألوان مع إضاءة الخلفية
+              </span>
+              <h2 class="font-display font-black t-hero-title">أكثر من 85% من عملائك يتسوقون عبر الجوال</h2>
+              <p class="t-hero-sub text-slate-800">قوائم سفلية مريحة، إضافة سريعة للسلة، وشريط شحن مجاني حي يقلل سلات التسوق المتروكة.</p>
+              <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                <a href="#liveStoreSection" class="px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl font-bold t-micro sm:t-body text-white bg-slate-950 hover:bg-slate-800 active:scale-95 transition-all inline-flex items-center gap-1.5 shadow-lg">
+                  <span>استكشف المعاينة الحية</span>
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                </a>
+                <button onclick="openPlanOrderModal('pro')" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold t-micro sm:t-body text-slate-950 backdrop-blur-md bg-white/80 border border-slate-900/20 transition-all">
+                  اطلب الثيم الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 (Dark mood editorial -> light/white adaptive text & logo) -->
+      <div class="sumu-hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none" data-luminance="dark">
+        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1600&q=85" crossorigin="anonymous" alt="هوية بصرية احترافية للبراندات" onerror="this.src='https://placehold.co/1600x620/1e1b4b/ffffff?text=SUMU+BRAND+IDENTITY'">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/45"></div>
+        <div class="absolute inset-0 flex items-end pb-12 sm:pb-16">
+          <div class="max-w-7xl w-full mx-auto px-4 sm:px-8">
+            <div class="max-w-xl text-white space-y-2 sm:space-y-3">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold backdrop-blur-md bg-white/15 border border-white/25">
+                <i data-lucide="palette" class="w-3 h-3 text-amber-300"></i> تحكم فوري في الهوية والأقسام
+              </span>
+              <h2 class="font-display font-black t-hero-title">خصص متجرك على سلة بمرونة كاملة</h2>
+              <p class="t-hero-sub text-white/85">تبديل الأنماط، العملات، الشريط الثابت عند النزول، وإحصائيات المتجر في الأسفل.</p>
+              <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                <button onclick="openPlanOrderModal('pro')" class="px-4 py-2 sm:px-6 sm:py-2.5 rounded-xl font-bold t-micro sm:t-body text-slate-950 bg-white hover:bg-emerald-100 active:scale-95 transition-all inline-flex items-center gap-1.5 shadow-lg">
+                  <span>اطلب الثيم الآن</span>
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                </button>
+                <a href="#pricingSection" class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold t-micro sm:t-body text-white backdrop-blur-md bg-white/15 border border-white/30 transition-all">
+                  عرض الباقات
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prev / Next Hero Controls -->
+    <button onclick="prevHeroSlide()" class="hidden sm:flex absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/65 text-white backdrop-blur-md items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20" aria-label="الشريحة السابقة">
+      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+    </button>
+    <button onclick="nextHeroSlide()" class="hidden sm:flex absolute left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/40 hover:bg-black/65 text-white backdrop-blur-md items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-20" aria-label="الشريحة التالية">
+      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+    </button>
+
+    <!-- Slide Dots -->
+    <div class="absolute bottom-4 left-5 flex items-center gap-1.5 z-20">
+      <button onclick="goToHeroSlide(0)" class="hero-dot w-6 h-1.5 rounded-full bg-white transition-all"></button>
+      <button onclick="goToHeroSlide(1)" class="hero-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-all"></button>
+      <button onclick="goToHeroSlide(2)" class="hero-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-all"></button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. SCROLL-TRIGGERED STICKY COMPACT HEADER ("البنر الأساسي" + الشعار)
+          Appears cleanly WITHOUT the large hero image when scrolling past hero
+       ===================================================================== -->
+  <div id="stickyCompactHeader" class="sticky-compact-header" role="region" aria-label="البنر الأساسي الثابت عند النزول">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2 flex items-center justify-between gap-2.5">
+      <!-- Brand Logo ("الشعار") + Core Banner Tag -->
+      <a href="#heroStageSection" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-display font-black t-body shadow-sm" style="background-color: var(--brand-500);">سُـ</span>
+        <div>
+          <span class="font-display font-black t-card-title leading-none block">سُمو | SUMU</span>
+          <span class="text-[10px] font-bold" style="color: var(--brand-600);">البنر الأساسي</span>
+        </div>
+      </a>
+
+      <!-- Core Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-4 t-micro font-bold" style="color: var(--text-secondary);">
+        <a href="#roiSection" class="hover:opacity-75">مقارنة التحويل</a>
+        <a href="#liveStoreSection" class="hover:opacity-75">المعاينة الحية</a>
+        <a href="#pricingSection" class="hover:opacity-75">الباقات</a>
+        <a href="#faqSection" class="hover:opacity-75">الأسئلة</a>
+        <a href="#storeStatsSection" class="hover:opacity-75">إحصائيات المتجر</a>
+      </nav>
+
+      <!-- Frameless Icon-Only Mode Toggle + Flag/Currency + Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="stickyModeCurrencyControls" class="flex items-center gap-1 relative">
+          <button onclick="toggleLightDarkMode()" class="frameless-icon-btn w-8 h-8 flex items-center justify-center" aria-label="تبديل الوضع الليلي والنهاري">
+            <span id="stickyModeIconSlot" class="flex items-center justify-center"></span>
+          </button>
+
+          <div class="relative">
+            <button id="stickyCurrencyBtn" onclick="toggleCurrencyMenu(event)" class="frameless-icon-btn h-8 px-1.5 flex items-center gap-1 t-micro font-display font-extrabold" aria-label="اختيار الدولة والعملة">
+              <span id="stickyFlagSpan" class="text-sm leading-none">🇸🇦</span>
+              <span id="stickyCurrencySpan">SAR</span>
+              <i data-lucide="chevron-down" class="w-3 h-3 opacity-65"></i>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="openCartDrawer()" class="relative w-8 h-8 rounded-xl flex items-center justify-center border" style="background-color: var(--bg-muted); border-color: var(--border-subtle);" aria-label="السلة">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span id="stickyCartBadge" class="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-0.5 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background-color: var(--brand-500);">2</span>
+        </button>
+
+        <button onclick="openMerchantPanel()" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl border t-micro font-bold" style="background-color: var(--bg-muted); border-color: var(--border-strong);">
+          لوحة التحكم
+        </button>
+
+        <button onclick="openPlanOrderModal('pro')" class="px-3 py-1.5 rounded-xl text-white font-bold t-micro shadow-sm" style="background-color: var(--brand-500);">
+          اطلب الثيم
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. ROI & CONVERSION COMPARISON SECTION
+       ===================================================================== -->
+  <section id="roiSection" class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-8 sm:pt-11">
+    <div class="mb-5">
+      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold mb-1" style="background-color: var(--brand-50); color: var(--brand-600);">
+        <i data-lucide="bar-chart-3" class="w-3 h-3"></i> عائد الاستثمار للتاجر (ROI)
+      </span>
+      <h2 class="font-display font-black t-sec-title">مقارنة ثيم سُمو بالثيمات التقليدية في سلة</h2>
+      <p class="t-sec-sub" style="color: var(--text-muted);">لماذا يرفع التصميم الموجه للجوال والباقات الذكية مبيعات المتجر؟</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="sumu-card rounded-3xl p-5 sm:p-6 space-y-3 opacity-90">
+        <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
+          <h3 class="font-display font-extrabold t-card-title" style="color: var(--text-secondary);">الثيمات التقليدية</h3>
+          <span class="px-2.5 py-0.5 rounded-full t-micro font-bold bg-slate-200/70 text-slate-700">تقليدي</span>
+        </div>
+        <ul class="space-y-2.5 t-micro" style="color: var(--text-secondary);">
+          <li class="flex items-center justify-between">
+            <span>معدل تحويل الجوال</span>
+            <span class="font-display font-extrabold text-rose-500">1.5% - 1.9%</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>زمن إتمام الإضافة والطلب</span>
+            <span class="font-display font-extrabold text-rose-500">~ 90 ثانية</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>الباقات والفيديوهات التفاعلية</span>
+            <span class="font-bold opacity-75">تتطلب تطبيقات خارجية</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sumu-card rounded-3xl p-5 sm:p-6 space-y-3 border-2" style="border-color: var(--brand-500);">
+        <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
+          <div class="flex items-center gap-2">
+            <h3 class="font-display font-extrabold t-card-title" style="color: var(--brand-500);">ثيم سُمو | SUMU</h3>
+            <span class="px-2 py-0.5 rounded-full text-white t-micro font-extrabold" style="background-color: var(--brand-500);">الأعلى أداءً</span>
+          </div>
+          <span class="t-micro font-bold" style="color: var(--brand-600);">جاهز للتجار</span>
+        </div>
+        <ul class="space-y-2.5 t-micro font-medium">
+          <li class="flex items-center justify-between">
+            <span>معدل تحويل الجوال</span>
+            <span class="font-display font-black t-body" style="color: var(--brand-500);">3.5% - 4.8%</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>زمن إتمام الإضافة والطلب</span>
+            <span class="font-display font-black t-body" style="color: var(--brand-500);">~ 28 ثانية</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>الباقات الذكية + التسوق بالفيديو + لوحة التحكم</span>
+            <span class="font-bold text-emerald-600">مدمج بالكامل</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. LIVE INTERACTIVE STORE DEMO SECTION
+       ===================================================================== -->
+  <main id="liveStoreSection" class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-8 sm:space-y-11 pt-8 sm:pt-11">
+
+    <!-- Demo Header -->
+    <div class="sumu-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold mb-1" style="background-color: var(--brand-50); color: var(--brand-600);">
+          <i data-lucide="play-circle" class="w-3 h-3"></i> معاينة تفاعلية حية
+        </span>
+        <h2 class="font-display font-black t-sec-title">جرّب ميزات المتجر التفاعلية مباشرة</h2>
+        <p class="t-sec-sub" style="color: var(--text-muted);">صفقات الفلاش، تجميع الباقات، الفيديوهات القصيرة، الفلترة، والسلة</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openMerchantPanel()" class="px-3.5 py-2 rounded-xl t-micro font-bold border" style="background-color: var(--bg-muted); border-color: var(--border-strong);">
+          لوحة تحكم التاجر
+        </button>
+        <button onclick="openCartDrawer()" class="px-3.5 py-2 rounded-xl t-micro font-bold text-white shadow-sm" style="background-color: var(--brand-500);">
+          فتح السلة
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Strip -->
+    <section id="categoryStripSection">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-display font-extrabold t-sec-title">الأقسام المميزة</h3>
+          <p class="t-sec-sub" style="color: var(--text-muted);">تصفية فورية للمنتجات</p>
+        </div>
+        <button onclick="filterByCategory('all', false)" class="t-micro font-bold flex items-center gap-1" style="color: var(--brand-500);">
+          <span>عرض الكل</span>
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+      <div id="categoryStripList" class="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-1"></div>
+    </section>
+
+    <!-- Flash Deals -->
+    <section id="flashDealsSection" class="rounded-3xl p-4 sm:p-6 md:p-7 text-white shadow-xl relative overflow-hidden" style="background: var(--bg-flash);">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+            <i data-lucide="zap" class="w-5 h-5 fill-amber-400"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="font-display font-black t-sec-title">صفقات الفلاش اليومية</h3>
+              <span class="px-2 py-0.5 rounded-md bg-rose-500 t-micro font-extrabold animate-pulse">كمية محدودة</span>
+            </div>
+            <p class="t-micro text-slate-300">عدّاد تنازلي وشريط مخزون تفاعلي</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 self-start sm:self-auto" dir="ltr">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-2.5 py-1 text-center min-w-[46px]">
+            <span id="flashH" class="font-display font-black text-sm sm:text-base block leading-none text-amber-400">06</span>
+            <span class="text-[9px] text-slate-300">ساعة</span>
+          </div>
+          <span class="font-bold text-amber-400 text-xs">:</span>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-2.5 py-1 text-center min-w-[46px]">
+            <span id="flashM" class="font-display font-black text-sm sm:text-base block leading-none text-amber-400">44</span>
+            <span class="text-[9px] text-slate-300">دقيقة</span>
+          </div>
+          <span class="font-bold text-amber-400 text-xs">:</span>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl px-2.5 py-1 text-center min-w-[46px]">
+            <span id="flashS" class="font-display font-black text-sm sm:text-base block leading-none text-amber-400">18</span>
+            <span class="text-[9px] text-slate-300">ثانية</span>
+          </div>
+        </div>
+      </div>
+      <div id="flashDealsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- Bundle Builder -->
+    <section id="bundleBuilderSection" class="sumu-card rounded-3xl p-4 sm:p-6 md:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b" style="border-color: var(--border-subtle);">
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold" style="background-color: var(--brand-50); color: var(--brand-600);">
+            <i data-lucide="gift" class="w-3 h-3"></i> صمّم باقتك الذكية
+          </span>
+          <h3 class="font-display font-black t-sec-title">اختر منتجين أو 3 ووفّر حتى 25%</h3>
+          <p class="t-sec-sub" style="color: var(--text-muted);">منتجان = خصم 15% • 3 منتجات = خصم 25%</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border lg:min-w-[290px]" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+          <div class="flex items-center justify-between t-micro font-bold mb-1.5">
+            <span id="bundleCountLabel">المختار: 0 / 3</span>
+            <span id="bundleDiscountLabel" class="px-2 py-0.5 rounded-full" style="background-color: var(--brand-100); color: var(--brand-700);">خصم 0%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full overflow-hidden bg-slate-300/40 mb-2.5">
+            <div id="bundleProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--brand-500);"></div>
+          </div>
+          <div class="flex items-center justify-between t-micro mb-2.5">
+            <span style="color: var(--text-secondary);">إجمالي الباقة:</span>
+            <div>
+              <span id="bundleTotalPrice" class="font-display font-black t-price-lg" style="color: var(--brand-500);">0.00 ر.س</span>
+              <span id="bundleBeforeDiscount" class="t-micro line-through mr-1" style="color: var(--text-muted);"></span>
+            </div>
+          </div>
+          <button id="addBundleToCartBtn" onclick="addBundleToCart()" disabled class="w-full py-2.5 rounded-xl font-bold t-micro sm:t-body text-white transition-all disabled:opacity-45 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-sm" style="background-color: var(--brand-500);">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+            <span>إضافة الباقة للسلة</span>
+          </button>
+        </div>
+      </div>
+      <div id="bundleItemsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 pt-4"></div>
+    </section>
+
+    <!-- Shoppable Reels -->
+    <section id="shoppableReelsSection">
+      <div class="flex items-center justify-between mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <div class="story-ring rounded-full">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-surface);">
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-current" style="color: var(--brand-500);"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold t-sec-title">التسوق عبر الفيديوهات القصيرة</h3>
+            <p class="t-sec-sub" style="color: var(--text-muted);">معاينة سريعة وإضافة مباشرة للسلة</p>
+          </div>
+        </div>
+        <span class="t-micro font-bold px-2.5 py-1 rounded-full" style="background-color: var(--brand-50); color: var(--brand-600);">Reels</span>
+      </div>
+      <div id="reelsRow" class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1.5"></div>
+    </section>
+
+    <!-- Filterable & Sortable Product Grid -->
+    <section id="catalogSection">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
+        <div>
+          <h3 class="font-display font-extrabold t-sec-title">المنتجات</h3>
+          <p id="catalogCountText" class="t-sec-sub" style="color: var(--text-muted);">عرض جميع المنتجات</p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-auto">
+          <label for="sortSelect" class="t-micro font-bold" style="color: var(--text-secondary);">الترتيب:</label>
+          <select id="sortSelect" onchange="setSortMode(this.value)" class="px-3 py-1.5 rounded-xl t-micro font-bold border outline-none cursor-pointer" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+            <option value="featured">الأكثر تميزاً</option>
+            <option value="price-asc">السعر: الأقل إلى الأعلى</option>
+            <option value="price-desc">السعر: الأعلى إلى الأقل</option>
+            <option value="rating-desc">الأعلى تقييماً</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="filterChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3">
+        <button data-filter="all" onclick="filterByCategory('all', false)" class="filter-chip px-3.5 py-1.5 rounded-xl t-micro font-bold text-white shrink-0 transition-all" style="background-color: var(--brand-500);">الكل</button>
+        <button data-filter="perfume" onclick="filterByCategory('perfume', false)" class="filter-chip px-3.5 py-1.5 rounded-xl t-micro font-bold border shrink-0 transition-all" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">عطور</button>
+        <button data-filter="fashion" onclick="filterByCategory('fashion', false)" class="filter-chip px-3.5 py-1.5 rounded-xl t-micro font-bold border shrink-0 transition-all" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">أزياء</button>
+        <button data-filter="electronics" onclick="filterByCategory('electronics', false)" class="filter-chip px-3.5 py-1.5 rounded-xl t-micro font-bold border shrink-0 transition-all" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">إلكترونيات</button>
+        <button data-filter="care" onclick="filterByCategory('care', false)" class="filter-chip px-3.5 py-1.5 rounded-xl t-micro font-bold border shrink-0 transition-all" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">عناية</button>
+        <button data-filter="gifts" onclick="filterByCategory('gifts', false)" class="filter-chip px-3.5 py-1.5 rounded-xl t-micro font-bold border shrink-0 transition-all" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);">هدايا</button>
+      </div>
+
+      <div id="productsCatalogGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- Photo Reviews -->
+    <section id="photoReviewsSection">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+        <div>
+          <h3 class="font-display font-extrabold t-sec-title">آراء العملاء بالصور</h3>
+          <p class="t-sec-sub" style="color: var(--text-muted);">اضغط على أي صورة لعرض التفاصيل</p>
+        </div>
+        <div class="sumu-card px-3 py-1.5 rounded-2xl flex items-center gap-1.5 self-start t-micro font-bold">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+          <span>4.95 / 5</span>
+        </div>
+      </div>
+      <div id="photoReviewsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- =====================================================================
+         5. PRICING PLANS SECTION FOR SALLA MERCHANTS
+         ===================================================================== -->
+    <section id="pricingSection" class="space-y-4">
+      <div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold mb-1" style="background-color: var(--brand-50); color: var(--brand-600);">
+          <i data-lucide="tag" class="w-3 h-3"></i> باقات الترخيص للتجار
+        </span>
+        <h2 class="font-display font-black t-sec-title">اختر الباقة المناسبة لمتجرك</h2>
+        <p class="t-sec-sub" style="color: var(--text-muted);">ترخيص واضح مع تحديثات ودعم مستمر</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="sumu-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="t-micro font-bold" style="color: var(--text-muted);">للمتاجر الناشئة</span>
+            <h3 class="font-display font-extrabold t-card-title">رخصة المتجر الأساسية</h3>
+            <div class="font-display font-black t-sec-title" style="color: var(--brand-500);">490 ر.س</div>
+            <ul class="space-y-1.5 pt-2 t-micro" style="color: var(--text-secondary);">
+              <li>• كامل واجهة سُمو المتجاوبة</li>
+              <li>• تبديل الوضع الفاتح والداكن + العملات</li>
+              <li>• صفقات الفلاش + شريط الشحن المجاني</li>
+            </ul>
+          </div>
+          <button onclick="openPlanOrderModal('standard')" class="w-full py-2.5 rounded-2xl font-bold t-body border transition-all active:scale-95" style="background-color: var(--bg-muted); border-color: var(--border-strong);">
+            اختيار الباقة الأساسية
+          </button>
+        </div>
+
+        <div class="sumu-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4 border-2" style="border-color: var(--brand-500);">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="t-micro font-extrabold" style="color: var(--brand-500);">الأكثر طلباً</span>
+              <span class="px-2 py-0.5 rounded-full text-white t-micro font-extrabold" style="background-color: var(--brand-500);">Pro</span>
+            </div>
+            <h3 class="font-display font-extrabold t-card-title">رخصة المتجر الاحترافية</h3>
+            <div class="font-display font-black t-sec-title" style="color: var(--brand-500);">790 ر.س</div>
+            <ul class="space-y-1.5 pt-2 t-micro" style="color: var(--text-secondary);">
+              <li>• كل مميزات الأساسية + التسوق بالفيديو القصير</li>
+              <li>• أداة صمّم باقتك الذكية لرفع قيمة السلة</li>
+              <li>• بنر علوي ثابت عند النزول + إحصائيات المتجر</li>
+            </ul>
+          </div>
+          <button onclick="openPlanOrderModal('pro')" class="w-full py-2.5 rounded-2xl font-bold t-body text-white shadow-md transition-all active:scale-95" style="background-color: var(--brand-500);">
+            اطلب الرخصة الاحترافية
+          </button>
+        </div>
+
+        <div class="sumu-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <span class="t-micro font-bold" style="color: var(--text-muted);">للعلامات المتعددة</span>
+            <h3 class="font-display font-extrabold t-card-title">رخصة المتاجر المتعددة</h3>
+            <div class="font-display font-black t-sec-title" style="color: var(--brand-500);">1,490 ر.س</div>
+            <ul class="space-y-1.5 pt-2 t-micro" style="color: var(--text-secondary);">
+              <li>• حتى 5 متاجر سلة ضمن رخصة واحدة</li>
+              <li>• لوحة تحكم كاملة لكل متجر</li>
+              <li>• تهيئة سريعة ومساعدة في الإطلاق</li>
+            </ul>
+          </div>
+          <button onclick="openPlanOrderModal('multi')" class="w-full py-2.5 rounded-2xl font-bold t-body border transition-all active:scale-95" style="background-color: var(--bg-muted); border-color: var(--border-strong);">
+            اختيار باقة المتاجر المتعددة
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. FAQ ACCORDION
+         ===================================================================== -->
+    <section id="faqSection" class="space-y-3.5">
+      <div>
+        <h2 class="font-display font-black t-sec-title">الأسئلة الشائعة</h2>
+        <p class="t-sec-sub" style="color: var(--text-muted);">إجابات سريعة حول ثيم سُمو</p>
+      </div>
+      <div id="faqListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- =====================================================================
+         7. BOTTOM STORE STATS & INTERACTIVE STORE LIKE SECTION
+         ===================================================================== -->
+    <section id="storeStatsSection" class="sumu-card rounded-3xl p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-micro font-bold mb-1" style="background-color: var(--brand-50); color: var(--brand-600);">
+            <i data-lucide="activity" class="w-3 h-3"></i> مؤشرات المتجر
+          </span>
+          <h3 class="font-display font-extrabold t-sec-title">إحصائيات المتجر وتفاعل العملاء</h3>
+        </div>
+
+        <button id="storeLikeBtn" onclick="toggleStoreLike()" class="self-start sm:self-auto px-4 py-2 rounded-2xl border font-bold t-micro sm:t-body flex items-center gap-2 transition-all active:scale-95 shadow-sm" style="background-color: var(--bg-muted); border-color: var(--border-strong); color: var(--text-primary);">
+          <i id="storeLikeHeartIcon" data-lucide="heart" class="w-4 h-4 text-rose-500 transition-transform"></i>
+          <span id="storeLikeBtnLabel">إعجاب بالمتجر</span>
+          <span id="storeLikePillCount" class="px-2 py-0.5 rounded-full text-white font-display font-extrabold" style="background-color: var(--brand-500);">4,820</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="p-3.5 rounded-2xl border flex items-center gap-3" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--brand-50); color: var(--brand-600);">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="t-micro block" style="color: var(--text-muted);">عدد زوار المتجر</span>
+            <span id="statVisitorsCount" class="font-display font-black t-price-lg block">128,450</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border flex items-center gap-3" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--brand-50); color: var(--brand-600);">
+            <i data-lucide="badge-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="t-micro block" style="color: var(--text-muted);">عدد المبيعات الموثوقة</span>
+            <span id="statVerifiedSalesCount" class="font-display font-black t-price-lg block">19,340</span>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl border flex items-center gap-3" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--brand-50); color: var(--brand-600);">
+            <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="t-micro block" style="color: var(--text-muted);">عدد الإعجابات بالمتجر</span>
+            <span id="statStoreLikesCount" class="font-display font-black t-price-lg block">4,820</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       8. FOOTER
+       ===================================================================== -->
+  <footer class="mt-10 border-t pt-8 pb-8 transition-colors duration-300" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-6 border-b" style="border-color: var(--border-subtle);">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-display font-black t-body" style="background-color: var(--brand-500);">سُـ</div>
+            <span class="font-display font-black t-card-title">ثيم سُمو | SUMU</span>
+          </div>
+          <p class="t-micro" style="color: var(--text-muted);">صفحة هبوط ومعاينة تفاعلية لثيم سُمو لمتاجر سلة.</p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold t-card-title mb-2">روابط سريعة</h3>
+          <ul class="space-y-1.5 t-micro" style="color: var(--text-secondary);">
+            <li><a href="#roiSection" class="hover:underline">مقارنة التحويل</a></li>
+            <li><a href="#liveStoreSection" class="hover:underline">المعاينة الحية</a></li>
+            <li><a href="#pricingSection" class="hover:underline">الباقات</a></li>
+            <li><a href="#faqSection" class="hover:underline">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold t-card-title mb-2">التوثيق والضريبة</h3>
+          <ul class="space-y-1.5 t-micro" style="color: var(--text-secondary);">
+            <li>السجل التجاري: 1010884920</li>
+            <li>الرقم الضريبي: 310948271600003</li>
+            <li>البريد: care@sumu-theme.sa</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold t-card-title mb-2">وسائل الدفع</h3>
+          <div class="flex flex-wrap gap-1.5 t-micro">
+            <span class="px-2.5 py-1 rounded-lg border font-extrabold bg-white text-sky-700 border-slate-200">مدى</span>
+            <span class="px-2.5 py-1 rounded-lg border font-bold bg-black text-white border-slate-800">Apple Pay</span>
+            <span class="px-2.5 py-1 rounded-lg border font-extrabold bg-emerald-50 text-emerald-700 border-emerald-200">تابي</span>
+            <span class="px-2.5 py-1 rounded-lg border font-extrabold bg-amber-50 text-amber-800 border-amber-200">تمارا</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 t-micro" style="color: var(--text-muted);">
+        <span>© 2026 ثيم سُمو | SUMU ULTIMATE SALLA THEME</span>
+        <span>جميع الحقوق محفوظة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="sumuBackdrop" class="sumu-backdrop" onclick="closeAllOverlays()"></div>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="sumu-drawer p-4 sm:p-5">
+    <div class="w-10 h-1 rounded-full bg-slate-300/60 mx-auto mb-3 md:hidden shrink-0"></div>
+    <div class="flex items-center justify-between pb-3 border-b shrink-0" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-4 h-4" style="color: var(--brand-500);"></i>
+        <h3 class="font-display font-extrabold t-card-title">سلة المعاينة (<span id="drawerCartCount">2</span>)</h3>
+      </div>
+      <button onclick="closeAllOverlays()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-muted);" aria-label="إغلاق السلة">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="my-2.5 p-2.5 rounded-2xl t-micro shrink-0" style="background-color: var(--brand-50); color: var(--brand-700);">
+      <div class="flex items-center justify-between mb-1 font-bold">
+        <span id="freeShippingMessage">🎉 مبروك! حصلت على شحن مجاني</span>
+        <i data-lucide="truck" class="w-3.5 h-3.5 shrink-0"></i>
+      </div>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--brand-100);">
+        <div id="freeShippingFill" class="h-full rounded-full transition-all duration-300" style="width: 100%; background-color: var(--brand-500);"></div>
+      </div>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto no-scrollbar space-y-2.5 py-1"></div>
+
+    <div class="pt-3 mt-2 border-t shrink-0" style="border-color: var(--border-subtle);">
+      <div class="flex gap-1.5 mb-2.5">
+        <input id="couponInput" type="text" placeholder="كوبون الخصم (SUMU50 أو VIP20)" class="flex-1 px-3 py-1.5 rounded-xl t-micro border outline-none uppercase" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+        <button onclick="applyCouponInput()" class="px-3 py-1.5 rounded-xl t-micro font-bold border" style="background-color: var(--bg-muted); border-color: var(--border-strong);">تطبيق</button>
+      </div>
+
+      <div class="space-y-1 t-micro mb-3">
+        <div class="flex justify-between" style="color: var(--text-secondary);">
+          <span>المجموع الفرعي:</span>
+          <span id="cartSubtotalText" class="font-bold">434.00 ر.س</span>
+        </div>
+        <div id="cartDiscountLine" class="hidden justify-between text-emerald-500 font-bold">
+          <span id="cartDiscountTitle">الخصم:</span>
+          <span id="cartDiscountValue">-0.00 ر.س</span>
+        </div>
+        <div class="flex justify-between" style="color: var(--text-secondary);">
+          <span>ضريبة القيمة المضافة (15% مشمولة):</span>
+          <span id="cartVatText">56.61 ر.س</span>
+        </div>
+        <div class="flex justify-between font-display font-black t-price-lg pt-1.5 border-t" style="border-color: var(--border-subtle);">
+          <span>الإجمالي النهائي:</span>
+          <span id="cartTotalText" style="color: var(--brand-500);">434.00 ر.س</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckoutModal()" class="w-full py-3 rounded-2xl font-bold t-body text-white shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform" style="background-color: var(--brand-500);">
+        <span>إتمام طلب المعاينة</span>
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside id="wishlistDrawer" class="sumu-drawer p-4 sm:p-5">
+    <div class="w-10 h-1 rounded-full bg-slate-300/60 mx-auto mb-3 md:hidden shrink-0"></div>
+    <div class="flex items-center justify-between pb-3 border-b shrink-0" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2">
+        <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-rose-500"></i>
+        <h3 class="font-display font-extrabold t-card-title">المفضلة (<span id="drawerWishCount">2</span>)</h3>
+      </div>
+      <button onclick="closeAllOverlays()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-muted);" aria-label="إغلاق المفضلة">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="wishlistItemsList" class="flex-1 overflow-y-auto no-scrollbar space-y-2.5 py-3"></div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="sumu-modal p-4 sm:p-6">
+    <div class="w-10 h-1 rounded-full bg-slate-300/60 mx-auto mb-3 md:hidden"></div>
+    <div id="quickViewBody"></div>
+  </div>
+
+  <!-- Reel Modal -->
+  <div id="reelModal" class="sumu-modal p-0 overflow-hidden max-w-sm">
+    <div id="reelModalBody" class="relative h-[470px] text-white"></div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photoLightboxModal" class="sumu-modal p-4 sm:p-5 max-w-md">
+    <div class="w-10 h-1 rounded-full bg-slate-300/60 mx-auto mb-3 md:hidden"></div>
+    <div id="photoLightboxBody"></div>
+  </div>
+
+  <!-- Plan Order Modal -->
+  <div id="planOrderModal" class="sumu-modal p-4 sm:p-6">
+    <div class="w-10 h-1 rounded-full bg-slate-300/60 mx-auto mb-3 md:hidden"></div>
+    <div class="flex items-center justify-between pb-3 border-b mb-3.5" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--brand-500);"></i>
+        <h3 class="font-display font-extrabold t-card-title">طلب ترخيص ثيم سُمو للتجار</h3>
+      </div>
+      <button onclick="closeAllOverlays()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-muted);">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <form onsubmit="submitMerchantOrder(event)" class="space-y-3 t-micro">
+      <div>
+        <label class="block font-bold mb-1">اختر الباقة</label>
+        <select id="orderPlanSelect" onchange="updateOrderPlanSummary()" class="w-full px-3 py-2 rounded-xl border outline-none font-bold" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+          <option value="standard">رخصة المتجر الأساسية — 490 ر.س</option>
+          <option value="pro" selected>رخصة المتجر الاحترافية — 790 ر.س</option>
+          <option value="multi">رخصة المتاجر المتعددة — 1,490 ر.س</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-bold mb-1">اسم المتجر على سلة</label>
+        <input type="text" required placeholder="مثال: متجر أطياف للعود" class="w-full px-3 py-2 rounded-xl border outline-none" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label class="block font-bold mb-1">رقم التواصل (واتساب)</label>
+          <input type="tel" required value="0551234567" dir="ltr" class="w-full px-3 py-2 rounded-xl border outline-none text-right" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+        </div>
+        <div>
+          <label class="block font-bold mb-1">البريد الإلكتروني</label>
+          <input type="email" required placeholder="merchant@store.sa" class="w-full px-3 py-2 rounded-xl border outline-none" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+        </div>
+      </div>
+      <div class="p-3 rounded-2xl border flex items-center justify-between font-bold" style="background-color: var(--brand-50); border-color: var(--brand-100); color: var(--brand-700);">
+        <span>قيمة الترخيص المختار:</span>
+        <span id="orderPlanPriceDisplay" class="font-display font-black t-price-lg">790.00 ر.س</span>
+      </div>
+      <button type="submit" class="w-full py-3 rounded-2xl font-bold t-body text-white shadow-lg flex items-center justify-center gap-1.5" style="background-color: var(--brand-500);">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <span>إرسال طلب الحصول على الثيم</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Cart Checkout Modal -->
+  <div id="checkoutModal" class="sumu-modal p-4 sm:p-6">
+    <div class="w-10 h-1 rounded-full bg-slate-300/60 mx-auto mb-3 md:hidden"></div>
+    <div class="flex items-center justify-between pb-3 border-b mb-3.5" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4" style="color: var(--brand-500);"></i>
+        <h3 class="font-display font-extrabold t-card-title">إتمام طلب المعاينة • ثيم سُمو</h3>
+      </div>
+      <button onclick="closeAllOverlays()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-muted);">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <form onsubmit="completeCheckoutSimulation(event)" class="space-y-3 t-micro">
+      <div>
+        <label class="block font-bold mb-1">الاسم الكامل</label>
+        <input type="text" required value="سلمان الدوسري" class="w-full px-3 py-2 rounded-xl border outline-none" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label class="block font-bold mb-1">رقم الجوال</label>
+          <input type="tel" required value="0551234567" dir="ltr" class="w-full px-3 py-2 rounded-xl border outline-none text-right" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+        </div>
+        <div>
+          <label class="block font-bold mb-1">المدينة</label>
+          <input type="text" required value="الرياض" class="w-full px-3 py-2 rounded-xl border outline-none" style="background-color: var(--bg-muted); border-color: var(--border-subtle); color: var(--text-primary);">
+        </div>
+      </div>
+      <div class="p-3 rounded-2xl border flex items-center justify-between font-bold" style="background-color: var(--brand-50); border-color: var(--brand-100); color: var(--brand-700);">
+        <span>الإجمالي المستحق:</span>
+        <span id="checkoutFinalAmount" class="font-display font-black t-price-lg">434.00 ر.س</span>
+      </div>
+      <button type="submit" class="w-full py-3 rounded-2xl font-bold t-body text-white shadow-lg flex items-center justify-center gap-1.5" style="background-color: var(--brand-500);">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <span>تأكيد الطلب التجريبي</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Merchant Control Panel ("لوحة تحكم التاجر") -->
+  <div id="merchantPanelModal" class="sumu-modal p-4 sm:p-6">
+    <div class="w-10 h-1 rounded-full bg-slate-300/60 mx-auto mb-3 md:hidden"></div>
+    <div class="flex items-center justify-between pb-3 border-b mb-3.5" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4" style="color: var(--brand-500);"></i>
+        <h3 class="font-display font-extrabold t-card-title">لوحة تحكم التاجر • ثيم سُمو</h3>
+      </div>
+      <button onclick="closeAllOverlays()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-muted);" aria-label="إغلاق لوحة التحكم">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div class="space-y-2.5 t-micro">
+      <div class="p-3 rounded-2xl border flex items-center justify-between gap-2" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <span class="font-bold">الهوية اللونية</span>
+        <div class="flex items-center gap-1">
+          <button onclick="switchThemePalette('classic')" class="px-2.5 py-1 rounded-lg font-bold border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">كلاسيك</button>
+          <button onclick="switchThemePalette('luxury')" class="px-2.5 py-1 rounded-lg font-bold border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">فاخر ذهبي</button>
+          <button onclick="switchThemePalette('vibrant')" class="px-2.5 py-1 rounded-lg font-bold border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">عصري حيوي</button>
+        </div>
+      </div>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <div>
+          <span class="font-bold block">الشريط العلوي لأكواد الخصم</span>
+          <span class="text-[10px]" style="color: var(--text-muted);">عرض أكواد SUMU50 و VIP20 والعداد</span>
+        </div>
+        <input id="togglePromoBar" type="checkbox" checked onchange="setMerchantFlag('promoBar', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <div>
+          <span class="font-bold block">تكيّف ألوان الشعار والنص مع إضاءة الواجهة</span>
+          <span class="text-[10px]" style="color: var(--text-muted);">تغيير تلقائي بين الأبيض والأسود حسب الصورة</span>
+        </div>
+        <input id="toggleAdaptiveTone" type="checkbox" checked onchange="setMerchantFlag('adaptiveTone', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <div>
+          <span class="font-bold block">البنر الأساسي الثابت عند النزول</span>
+          <span class="text-[10px]" style="color: var(--text-muted);">يظهر شريط الشعار والروابط بدون صورة الواجهة الكبيرة</span>
+        </div>
+        <input id="toggleStickyHeader" type="checkbox" checked onchange="setMerchantFlag('stickyHeader', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <div>
+          <span class="font-bold block">أيقونة الوضع (ليلي/نهاري) ورمز الدولة/العملة</span>
+          <span class="text-[10px]" style="color: var(--text-muted);">رموز مجردة بدون إطارات</span>
+        </div>
+        <input id="toggleModeCurrency" type="checkbox" checked onchange="setMerchantFlag('modeCurrency', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <span class="font-bold">صفقات الفلاش اليومية</span>
+        <input id="toggleFlashSection" type="checkbox" checked onchange="setMerchantFlag('flashSection', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <span class="font-bold">قسم صمّم باقتك الذكية</span>
+        <input id="toggleBundleSection" type="checkbox" checked onchange="setMerchantFlag('bundleSection', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <span class="font-bold">قسم التسوق عبر الفيديوهات القصيرة</span>
+        <input id="toggleReelsSection" type="checkbox" checked onchange="setMerchantFlag('reelsSection', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <span class="font-bold">قسم آراء العملاء بالصور</span>
+        <input id="togglePhotoSection" type="checkbox" checked onchange="setMerchantFlag('photoSection', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <label class="p-3 rounded-2xl border flex items-center justify-between gap-3 cursor-pointer" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+        <span class="font-bold">إحصائيات المتجر وزر الإعجاب في الأسفل</span>
+        <input id="toggleStatsSection" type="checkbox" checked onchange="setMerchantFlag('statsSection', this.checked)" class="w-4 h-4 accent-emerald-600">
+      </label>
+
+      <div class="pt-1 flex justify-end">
+        <button onclick="resetMerchantSettings()" class="px-3.5 py-1.5 rounded-xl border t-micro font-bold transition-all active:scale-95" style="background-color: var(--bg-surface); border-color: var(--border-strong);">
+          استعادة الإعدادات الافتراضية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // DATA & CONFIGURATION
+    // =====================================================================
+    const CURRENCIES = {
+      SAR: { country: "السعودية", flag: "🇸🇦", symbol: "ر.س", rate: 1, decimals: 2, freeShipSAR: 299 },
+      AED: { country: "الإمارات", flag: "🇦🇪", symbol: "د.إ", rate: 0.98, decimals: 2, freeShipSAR: 300 },
+      KWD: { country: "الكويت", flag: "🇰🇼", symbol: "د.ك", rate: 0.082, decimals: 3, freeShipSAR: 300 },
+      BHD: { country: "البحرين", flag: "🇧🇭", symbol: "د.ب", rate: 0.10, decimals: 3, freeShipSAR: 300 },
+      USD: { country: "الولايات المتحدة", flag: "🇺🇸", symbol: "$", rate: 0.266, decimals: 2, freeShipSAR: 299 }
+    };
+
+    const PLAN_PRICES_SAR = {
+      standard: 490,
+      pro: 790,
+      multi: 1490
+    };
+
+    const FAQ_DATA = [
+      {
+        q: "هل ثيم سُمو مناسب لمتاجر سلة بمختلف أنواعها؟",
+        a: "نعم، يخدم العطور، الأزياء، الإلكترونيات، العناية، والهدايا مع إمكانية تخصيص الأقسام والألوان بسهولة."
+      },
+      {
+        q: "كيف يعمل البنر العلوي الثابت عند النزول؟",
+        a: "تبدأ الواجهة بصورة كاملة خلف الهيدر والشعار، وعند النزول وتجاوز الواجهة يظهر البنر الأساسي الثابت مع الشعار والروابط بدون الصورة الكبيرة."
+      },
+      {
+        q: "هل يمكن للتاجر إخفاء أو إظهار أي ميزة أو قسم؟",
+        a: "نعم، عبر لوحة تحكم التاجر يمكن تفعيل أو تعطيل أي قسم أو عنصر بشكل فوري."
+      },
+      {
+        q: "هل يدعم الثيم عملات متعددة وحساب الضريبة؟",
+        a: "نعم، يدعم التحويل المباشر بين SAR و AED و KWD و BHD و USD مع عرض ضريبة القيمة المضافة في السلة."
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: "perfume", name: "عطور", img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=240&q=80" },
+      { id: "fashion", name: "أزياء", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=240&q=80" },
+      { id: "electronics", name: "إلكترونيات", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=240&q=80" },
+      { id: "care", name: "عناية", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=240&q=80" },
+      { id: "gifts", name: "هدايا", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=240&q=80" },
+      { id: "electronics", name: "ساعات", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=240&q=80" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "عطر سُمو عنبر ليل 100 مل",
+        category: "perfume",
+        priceSAR: 249,
+        oldPriceSAR: 340,
+        badge: "-27%",
+        rating: 4.9,
+        reviews: 184,
+        isFlash: true,
+        stockLeft: 3,
+        stockTotal: 20,
+        img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=85",
+        variants: ["100 مل", "50 مل", "طقم إهداء"],
+        colors: [{ name: "أسود", hex: "#0f172a" }, { name: "ذهبي", hex: "#d4af37" }],
+        desc: "عطر شرقي فاخر يجمع بين العنبر الدافئ وخشب العود بثبات واضح."
+      },
+      {
+        id: 2,
+        name: "ساعة سُمو التيتانيوم الذكية",
+        category: "electronics",
+        priceSAR: 399,
+        oldPriceSAR: 549,
+        badge: "-28%",
+        rating: 4.8,
+        reviews: 119,
+        isFlash: true,
+        stockLeft: 4,
+        stockTotal: 25,
+        img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=85",
+        variants: ["45 مم", "41 مم"],
+        colors: [{ name: "تيتانيوم", hex: "#1e293b" }, { name: "فضي", hex: "#cbd5e1" }],
+        desc: "شاشة عالية الوضوح، بطارية تدوم طويلاً، وتصميم خفيف ومريح."
+      },
+      {
+        id: 3,
+        name: "عباية حرير كوري انسيابية",
+        category: "fashion",
+        priceSAR: 320,
+        oldPriceSAR: 420,
+        badge: "-24%",
+        rating: 4.9,
+        reviews: 94,
+        isFlash: true,
+        stockLeft: 5,
+        stockTotal: 20,
+        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=85",
+        variants: ["52", "54", "56", "58"],
+        colors: [{ name: "عنابي", hex: "#881337" }, { name: "أسود", hex: "#111827" }],
+        desc: "قماش حرير كوري ناعم وانسيابي مع طرحة متناسقة."
+      },
+      {
+        id: 4,
+        name: "سيروم النضارة الذهبي بفيتامين C",
+        category: "care",
+        priceSAR: 139,
+        oldPriceSAR: 195,
+        badge: "-29%",
+        rating: 4.9,
+        reviews: 230,
+        isFlash: true,
+        stockLeft: 2,
+        stockTotal: 22,
+        img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=85",
+        variants: ["30 مل", "60 مل"],
+        colors: [{ name: "ذهبي", hex: "#f59e0b" }],
+        desc: "تركيبة مركزة تمنح البشرة ترطيباً وإشراقة بامتصاص سريع."
+      },
+      {
+        id: 5,
+        name: "سماعة استوديو لاسلكية ANC",
+        category: "electronics",
+        priceSAR: 329,
+        oldPriceSAR: 430,
+        badge: "-23%",
+        rating: 4.8,
+        reviews: 145,
+        isFlash: false,
+        stockLeft: 12,
+        stockTotal: 30,
+        img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=85",
+        variants: ["أسود مطفي", "فضي"],
+        colors: [{ name: "أسود", hex: "#0f172a" }, { name: "فضي", hex: "#e2e8f0" }],
+        desc: "عزل ضوضاء نشط وصوت نقي للاستخدام اليومي والسفر."
+      },
+      {
+        id: 6,
+        name: "بوكس الإهداء الفاخر المتكامل",
+        category: "gifts",
+        priceSAR: 289,
+        oldPriceSAR: 385,
+        badge: "-25%",
+        rating: 5.0,
+        reviews: 162,
+        isFlash: false,
+        stockLeft: 8,
+        stockTotal: 20,
+        img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=85",
+        variants: ["بوكس كامل", "مع كرت إهداء"],
+        colors: [{ name: "كحلي", hex: "#1e3a8a" }, { name: "ذهبي", hex: "#d97706" }],
+        desc: "هدية جاهزة بتغليف راقٍ وبطاقة إهداء أنيقة."
+      }
+    ];
+
+    const REELS = [
+      {
+        productId: 1,
+        views: "24.2k",
+        duration: "0:16",
+        title: "تجربة عطر سُمو عنبر ليل",
+        caption: "نظرة قريبة على الزجاجة وتفاصيل الثبات والفوحان.",
+        img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=85"
+      },
+      {
+        productId: 3,
+        views: "18.7k",
+        duration: "0:21",
+        title: "انسيابية عباية الحرير الكوري",
+        caption: "قماش ناعم ومريح مع خياطة متقنة.",
+        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=85"
+      },
+      {
+        productId: 2,
+        views: "29.5k",
+        duration: "0:14",
+        title: "ساعة سُمو التيتانيوم الذكية",
+        caption: "شاشة واضحة واستجابة سريعة في مختلف الإضاءات.",
+        img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=85"
+      },
+      {
+        productId: 4,
+        views: "15.3k",
+        duration: "0:19",
+        title: "قوام سيروم النضارة الذهبي",
+        caption: "امتصاص سريع وملمس ناعم يبرز إشراقة البشرة.",
+        img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=85"
+      }
+    ];
+
+    const PHOTO_REVIEWS = [
+      {
+        name: "ماجد السبيعي",
+        city: "الرياض",
+        rating: 5,
+        product: "عطر سُمو عنبر ليل",
+        text: "تغليف مرتب جداً وثبات ممتاز، وصلني الطلب بسرعة.",
+        img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        name: "دانة الحربي",
+        city: "جدة",
+        rating: 5,
+        product: "عباية حرير كوري",
+        text: "القماش بارد والمقاس مطابق للجدول تماماً.",
+        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        name: "طارق القحطاني",
+        city: "الدمام",
+        rating: 5,
+        product: "ساعة سُمو التيتانيوم",
+        text: "خفيفة ومريحة في المعصم والبطارية ممتازة.",
+        img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        name: "ريم العتيبي",
+        city: "الخبر",
+        rating: 5,
+        product: "سيروم النضارة الذهبي",
+        text: "ترطيب ونضارة واضحة من أول أسبوع استخدام.",
+        img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80"
+      }
+    ];
+
+    // =====================================================================
+    // STATE
+    // =====================================================================
+    let activeCurrency = "SAR";
+    let isDarkMode = false;
+    let activeCategory = "all";
+    let activeSort = "featured";
+    let selectedBundleIds = [];
+    let wishlistSet = new Set([1, 4]);
+    let cart = [
+      { id: 1, name: "عطر سُمو عنبر ليل 100 مل", variant: "100 مل • أسود", priceSAR: 249, qty: 1, img: PRODUCTS[0].img },
+      { id: 3, name: "عباية حرير كوري انسيابية", variant: "54 • عنابي", priceSAR: 185, qty: 1, img: PRODUCTS[2].img }
+    ];
+    let discountRate = 0;
+    let activeCoupon = "";
+    let quickState = { productId: 1, variant: "", color: "", qty: 1 };
+    let storeLiked = false;
+    const storeStats = { visitors: 128450, verifiedSales: 19340, likes: 4820 };
+
+    const DEFAULT_FLAGS = {
+      promoBar: true,
+      adaptiveTone: true,
+      stickyHeader: true,
+      modeCurrency: true,
+      flashSection: true,
+      bundleSection: true,
+      reelsSection: true,
+      photoSection: true,
+      statsSection: true
+    };
+    let merchantFlags = { ...DEFAULT_FLAGS };
+
+    function formatMoney(amountSAR) {
+      const cfg = CURRENCIES[activeCurrency] || CURRENCIES.SAR;
+      return `${(amountSAR * cfg.rate).toFixed(cfg.decimals)} ${cfg.symbol}`;
+    }
+
+    // =====================================================================
+    // INITIALIZATION
+    // =====================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCurrencyMenus();
+      renderModeIcons();
+      renderCategoryStrip();
+      renderFlashDeals();
+      renderBundleBuilder();
+      renderReelsRow();
+      renderCatalogGrid();
+      renderPhotoReviews();
+      renderFaqSection();
+      renderStoreStats();
+      renderCartDrawer();
+      renderWishlistDrawer();
+      updateOrderPlanSummary();
+      applyMerchantFlags();
+      updateHeroLuminanceContrast();
+      handleScrollStickyHeader();
+      startPromoCountdown();
+      lucide.createIcons();
+
+      window.addEventListener("scroll", handleScrollStickyHeader, { passive: true });
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("heroCurrencyMenu");
+        const btn1 = document.getElementById("heroCurrencyBtn");
+        const btn2 = document.getElementById("stickyCurrencyBtn");
+        if (menu && !menu.classList.contains("hidden")) {
+          if (!menu.contains(e.target) && !btn1?.contains(e.target) && !btn2?.contains(e.target)) {
+            menu.classList.add("hidden");
+          }
+        }
+      });
+    });
+
+    // =====================================================================
+    // HERO LUMINANCE ADAPTATION & SCROLL STICKY COMPACT HEADER
+    // =====================================================================
+    let heroIndex = 0;
+    const heroCount = 3;
+
+    function goToHeroSlide(idx) {
+      heroIndex = (idx + heroCount) % heroCount;
+      const slides = document.querySelectorAll(".sumu-hero-slide");
+      const dots = document.querySelectorAll(".hero-dot");
+      slides.forEach((s, i) => {
+        s.style.opacity = i === heroIndex ? "1" : "0";
+        s.style.pointerEvents = i === heroIndex ? "auto" : "none";
+      });
+      dots.forEach((d, i) => {
+        d.style.width = i === heroIndex ? "24px" : "6px";
+        d.style.backgroundColor = i === heroIndex ? "#ffffff" : "rgba(255,255,255,0.5)";
+      });
+      updateHeroLuminanceContrast();
+    }
+
+    function nextHeroSlide() { goToHeroSlide(heroIndex + 1); }
+    function prevHeroSlide() { goToHeroSlide(heroIndex - 1); }
+    setInterval(nextHeroSlide, 6500);
+
+    function sampleSlideTone(slideEl) {
+      const img = slideEl?.querySelector("img");
+      if (img && img.complete && img.naturalWidth > 0) {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 24;
+          canvas.height = 24;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, 24, 24);
+            const data = ctx.getImageData(0, 0, 24, 24).data;
+            let total = 0;
+            const px = data.length / 4;
+            for (let i = 0; i < data.length; i += 4) {
+              total += (0.299 * data[i]) + (0.587 * data[i + 1]) + (0.114 * data[i + 2]);
+            }
+            // If image is bright, return "dark" text/logo; if dark, return "light" text/logo
+            return (total / px) > 145 ? "dark" : "light";
+          }
+        } catch (_) {
+          // Fallback to data-luminance attribute
+        }
+      }
+      return slideEl?.getAttribute("data-luminance") === "light" ? "dark" : "light";
+    }
+
+    function updateHeroLuminanceContrast() {
+      const slides = document.querySelectorAll(".sumu-hero-slide");
+      const tone = merchantFlags.adaptiveTone ? sampleSlideTone(slides[heroIndex]) : "light";
+      const overlayHeader = document.getElementById("heroOverlayHeader");
+      const centerBrand = document.getElementById("heroCenterBrand");
+
+      [overlayHeader, centerBrand].forEach(el => {
+        if (!el) return;
+        el.classList.remove("tone-light", "tone-dark");
+        el.classList.add(tone === "dark" ? "tone-dark" : "tone-light");
+      });
+    }
+
+    function handleScrollStickyHeader() {
+      const sticky = document.getElementById("stickyCompactHeader");
+      const hero = document.getElementById("heroStageSection");
+      if (!sticky) return;
+      if (!merchantFlags.stickyHeader) {
+        sticky.classList.remove("active");
+        return;
+      }
+      const heroBottom = hero ? hero.getBoundingClientRect().bottom : 420;
+      if (heroBottom <= 24 || window.scrollY > 420) {
+        sticky.classList.add("active");
+      } else {
+        sticky.classList.remove("active");
+      }
+    }
+
+    // =====================================================================
+    // ICON-ONLY MODE TOGGLE & FLAG/CURRENCY SELECTOR
+    // =====================================================================
+    function renderModeIcons() {
+      const svg = isDarkMode
+        ? `<svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+        : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+      const s1 = document.getElementById("heroModeIconSlot");
+      const s2 = document.getElementById("stickyModeIconSlot");
+      if (s1) s1.innerHTML = svg;
+      if (s2) s2.innerHTML = svg;
+    }
+
+    function toggleLightDarkMode() {
+      isDarkMode = !isDarkMode;
+      document.body.setAttribute("data-theme", isDarkMode ? "luxury" : "classic");
+      renderModeIcons();
+      showToast(isDarkMode ? "تم التفعيل إلى الوضع الداكن" : "تم التفعيل إلى الوضع الفاتح");
+    }
+
+    function renderCurrencyMenus() {
+      const cfg = CURRENCIES[activeCurrency] || CURRENCIES.SAR;
+      const hFlag = document.getElementById("heroFlagSpan");
+      const hCode = document.getElementById("heroCurrencySpan");
+      const sFlag = document.getElementById("stickyFlagSpan");
+      const sCode = document.getElementById("stickyCurrencySpan");
+      if (hFlag) hFlag.textContent = cfg.flag;
+      if (hCode) hCode.textContent = activeCurrency;
+      if (sFlag) sFlag.textContent = cfg.flag;
+      if (sCode) sCode.textContent = activeCurrency;
+
+      const list = document.getElementById("heroCurrencyOptions");
+      if (list) {
+        list.innerHTML = Object.entries(CURRENCIES).map(([code, item]) => {
+          const active = code === activeCurrency;
+          return `
+            <button onclick="selectCurrency('${code}'); document.getElementById('heroCurrencyMenu').classList.add('hidden');" class="w-full px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 t-micro font-bold transition-colors ${active ? 'text-white' : ''}" style="${active ? 'background-color: var(--brand-500);' : ''}">
+              <span class="flex items-center gap-2">
+                <span>${item.flag}</span>
+                <span>${item.country}</span>
+              </span>
+              <span class="font-display">${code}</span>
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
+    function toggleCurrencyMenu(e) {
+      if (e) e.stopPropagation();
+      document.getElementById("heroCurrencyMenu")?.classList.toggle("hidden");
+    }
+
+    function selectCurrency(code) {
+      if (!CURRENCIES[code]) return;
+      activeCurrency = code;
+      renderCurrencyMenus();
+      renderFlashDeals();
+      renderBundleBuilder();
+      renderReelsRow();
+      renderCatalogGrid();
+      renderCartDrawer();
+      renderWishlistDrawer();
+      updateOrderPlanSummary();
+      showToast(`تم التحويل إلى ${CURRENCIES[code].flag} ${code}`);
+    }
+
+    // =====================================================================
+    // SECTIONS RENDERING
+    // =====================================================================
+    function renderCategoryStrip() {
+      const strip = document.getElementById("categoryStripList");
+      strip.innerHTML = CATEGORIES.map((cat, idx) => {
+        const selected = activeCategory === cat.id && idx !== 5;
+        return `
+          <button onclick="filterByCategory('${cat.id}', true)" class="flex flex-col items-center gap-1.5 shrink-0 group">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 transition-transform duration-300 group-hover:scale-105 ${selected ? 'story-ring' : 'border-2'}" style="${!selected ? 'border-color: var(--border-strong); background-color: var(--bg-surface);' : ''}">
+              <img src="${cat.img}" alt="${cat.name}" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/150x150/059669/ffffff?text=SUMU'">
+            </div>
+            <span class="t-micro font-bold" style="${selected ? 'color: var(--brand-500);' : ''}">${cat.name}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function filterByCategory(catId, scroll = false) {
+      activeCategory = catId;
+      document.querySelectorAll(".filter-chip").forEach(chip => {
+        const match = chip.getAttribute("data-filter") === catId;
+        chip.style.backgroundColor = match ? "var(--brand-500)" : "var(--bg-surface)";
+        chip.style.color = match ? "#ffffff" : "var(--text-secondary)";
+        chip.classList.toggle("text-white", match);
+      });
+      renderCategoryStrip();
+      renderCatalogGrid();
+      if (scroll) {
+        document.getElementById("catalogSection")?.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function setSortMode(mode) {
+      activeSort = mode;
+      renderCatalogGrid();
+    }
+
+    function renderFlashDeals() {
+      const grid = document.getElementById("flashDealsGrid");
+      const items = PRODUCTS.filter(p => p.isFlash);
+      grid.innerHTML = items.map(p => {
+        const pct = Math.max(15, Math.round((p.stockLeft / p.stockTotal) * 100));
+        return `
+          <div class="rounded-2xl p-3 bg-white/10 backdrop-blur-md border border-white/15 flex flex-col justify-between transition-transform hover:-translate-y-1">
+            <div>
+              <div onclick="openQuickView(${p.id})" class="relative aspect-[4/3.5] rounded-xl overflow-hidden mb-2.5 cursor-pointer">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/320x260/1e293b/ffffff?text=FLASH'">
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-rose-500 text-white t-micro font-extrabold">${p.badge}</span>
+              </div>
+              <div class="flex items-center justify-between t-micro mb-1">
+                <span class="flex items-center gap-0.5 font-bold text-amber-300">
+                  <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i> ${p.rating}
+                </span>
+                <span class="text-rose-300 font-bold">باقي ${p.stockLeft}</span>
+              </div>
+              <h4 onclick="openQuickView(${p.id})" class="font-bold t-card-title text-white line-clamp-1 cursor-pointer mb-2">${p.name}</h4>
+              <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden mb-2.5">
+                <div class="h-full rounded-full bg-gradient-to-l from-rose-500 to-amber-400" style="width: ${pct}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/10">
+              <div class="min-w-0">
+                <span class="font-display font-black t-price-lg text-amber-300 block truncate">${formatMoney(p.priceSAR)}</span>
+                <span class="t-micro line-through text-slate-400 block truncate">${formatMoney(p.oldPriceSAR)}</span>
+              </div>
+              <button onclick="quickAdd(${p.id})" class="px-2.5 py-1.5 rounded-xl t-micro font-bold text-slate-950 bg-white hover:bg-amber-300 active:scale-90 transition-all shrink-0">
+                + أضف
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function renderBundleBuilder() {
+      const grid = document.getElementById("bundleItemsGrid");
+      grid.innerHTML = PRODUCTS.map(p => {
+        const picked = selectedBundleIds.includes(p.id);
+        return `
+          <div onclick="toggleBundleId(${p.id})" class="rounded-2xl p-2.5 border-2 cursor-pointer transition-all flex flex-col justify-between ${picked ? 'scale-[1.01]' : 'opacity-85 hover:opacity-100'}"
+            style="background-color: var(--bg-muted); border-color: ${picked ? 'var(--brand-500)' : 'var(--border-subtle)'};">
+            <div>
+              <div class="relative aspect-square rounded-xl overflow-hidden mb-2">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
+                <span class="absolute top-1.5 left-1.5 w-5 h-5 rounded-full flex items-center justify-center text-white shadow ${picked ? '' : 'bg-black/45'}" style="${picked ? 'background-color: var(--brand-500);' : ''}">
+                  <i data-lucide="${picked ? 'check' : 'plus'}" class="w-3 h-3"></i>
+                </span>
+              </div>
+              <h4 class="font-bold t-micro line-clamp-1">${p.name}</h4>
+            </div>
+            <div class="mt-2 pt-1.5 border-t flex items-center justify-between t-micro font-bold" style="border-color: var(--border-subtle); color: ${picked ? 'var(--brand-500)' : 'var(--text-secondary)'};">
+              <span>${formatMoney(p.priceSAR)}</span>
+              <span>${picked ? 'مُختار' : 'اختيار'}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const count = selectedBundleIds.length;
+      const pct = Math.round((count / 3) * 100);
+      const chosen = selectedBundleIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      const rawTotal = chosen.reduce((acc, item) => acc + item.priceSAR, 0);
+      const disc = count === 3 ? 0.25 : (count === 2 ? 0.15 : 0);
+      const finalTotal = rawTotal * (1 - disc);
+
+      document.getElementById("bundleCountLabel").textContent = `المختار: ${count} / 3`;
+      document.getElementById("bundleDiscountLabel").textContent = `خصم ${Math.round(disc * 100)}%`;
+      document.getElementById("bundleProgressBar").style.width = `${pct}%`;
+      document.getElementById("bundleTotalPrice").textContent = formatMoney(finalTotal);
+      document.getElementById("bundleBeforeDiscount").textContent = count >= 2 ? formatMoney(rawTotal) : "";
+      document.getElementById("addBundleToCartBtn").disabled = count < 2;
+      lucide.createIcons();
+    }
+
+    function toggleBundleId(id) {
+      const idx = selectedBundleIds.indexOf(id);
+      if (idx > -1) {
+        selectedBundleIds.splice(idx, 1);
+      } else {
+        if (selectedBundleIds.length >= 3) {
+          showToast("الحد الأقصى للباقة 3 منتجات");
+          return;
+        }
+        selectedBundleIds.push(id);
+      }
+      renderBundleBuilder();
+    }
+
+    function addBundleToCart() {
+      const count = selectedBundleIds.length;
+      if (count < 2) return;
+      const chosen = selectedBundleIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      const rawTotal = chosen.reduce((acc, item) => acc + item.priceSAR, 0);
+      const disc = count === 3 ? 0.25 : 0.15;
+      const finalPriceSAR = Math.round(rawTotal * (1 - disc));
+
+      cart.push({
+        id: Date.now(),
+        name: `باقة سُمو (${count} منتجات • خصم ${Math.round(disc * 100)}%)`,
+        variant: chosen.map(c => c.name).join(" + "),
+        priceSAR: finalPriceSAR,
+        qty: 1,
+        img: chosen[0].img
+      });
+      selectedBundleIds = [];
+      renderBundleBuilder();
+      renderCartDrawer();
+      openCartDrawer();
+      showToast("تمت إضافة الباقة إلى السلة 🎉");
+    }
+
+    function renderReelsRow() {
+      const row = document.getElementById("reelsRow");
+      row.innerHTML = REELS.map((reel, idx) => {
+        const prod = PRODUCTS.find(p => p.id === reel.productId) || PRODUCTS[0];
+        return `
+          <div onclick="openReelModal(${idx})" class="relative w-40 sm:w-48 h-64 sm:h-72 rounded-3xl overflow-hidden shrink-0 cursor-pointer group shadow-md border" style="border-color: var(--border-subtle);">
+            <img src="${reel.img}" alt="${reel.title}" class="w-full h-full object-cover reel-ambient" style="animation-delay: -${idx * 2}s;" onerror="this.src='https://placehold.co/300x440/0f172a/ffffff?text=REEL'">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/35"></div>
+            <div class="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between text-white t-micro">
+              <span class="px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-md flex items-center gap-1 font-bold">
+                <i data-lucide="play" class="w-2.5 h-2.5 fill-white"></i> ${reel.views}
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-md font-bold">${reel.duration}</span>
+            </div>
+            <div class="absolute bottom-2.5 right-2.5 left-2.5 p-2 rounded-2xl backdrop-blur-md bg-white/15 border border-white/25 text-white">
+              <p class="t-micro font-bold truncate">${prod.name}</p>
+              <div class="flex items-center justify-between gap-1 mt-1">
+                <span class="font-display font-extrabold t-micro text-amber-300 truncate">${formatMoney(prod.priceSAR)}</span>
+                <button onclick="event.stopPropagation(); quickAdd(${prod.id})" class="px-2 py-1 rounded-lg text-[10px] font-bold text-white shrink-0" style="background-color: var(--brand-500);">
+                  أضف للسلة
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function openReelModal(idx) {
+      const reel = REELS[idx];
+      const prod = PRODUCTS.find(p => p.id === reel.productId) || PRODUCTS[0];
+      document.getElementById("reelModalBody").innerHTML = `
+        <img src="${reel.img}" alt="${reel.title}" class="w-full h-full object-cover reel-ambient">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/45"></div>
+        <button onclick="closeAllOverlays()" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-black/55 backdrop-blur-md flex items-center justify-center text-white" aria-label="إغلاق">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute bottom-4 right-4 left-4 space-y-2.5">
+          <h3 class="font-display font-extrabold t-sec-title">${reel.title}</h3>
+          <p class="t-micro text-white/85">${reel.caption}</p>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-display font-black t-price-lg text-amber-300">${formatMoney(prod.priceSAR)}</span>
+            <button onclick="closeAllOverlays(); openQuickView(${prod.id})" class="px-3 py-1.5 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 t-micro font-bold">خيارات المنتج</button>
+          </div>
+          <button onclick="closeAllOverlays(); quickAdd(${prod.id})" class="w-full py-2.5 rounded-2xl font-bold t-body text-white shadow-lg" style="background-color: var(--brand-500);">
+            أضف للسلة الآن
+          </button>
+        </div>
+      `;
+      lucide.createIcons();
+      openModal("reelModal");
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById("productsCatalogGrid");
+      let list = activeCategory === "all" ? [...PRODUCTS] : PRODUCTS.filter(p => p.category === activeCategory);
+      if (activeSort === "price-asc") list.sort((a, b) => a.priceSAR - b.priceSAR);
+      else if (activeSort === "price-desc") list.sort((a, b) => b.priceSAR - a.priceSAR);
+      else if (activeSort === "rating-desc") list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById("catalogCountText").textContent = `عرض ${list.length} من ${PRODUCTS.length} منتج`;
+      grid.innerHTML = list.map(p => {
+        const wished = wishlistSet.has(p.id);
+        return `
+          <div class="sumu-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div onclick="openQuickView(${p.id})" class="relative aspect-[4/4.2] overflow-hidden cursor-pointer">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/360x380/059669/ffffff?text=SUMU'">
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg t-micro font-extrabold text-white" style="background-color: var(--brand-500);">${p.badge}</span>
+                <div class="absolute top-2 left-2 flex flex-col gap-1">
+                  <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full backdrop-blur-md bg-white/90 flex items-center justify-center shadow-sm" aria-label="المفضلة">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 ${wished ? 'fill-rose-500 text-rose-500' : 'text-slate-700'}"></i>
+                  </button>
+                  <button onclick="event.stopPropagation(); openQuickView(${p.id})" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full backdrop-blur-md bg-white/90 text-slate-700 flex items-center justify-center shadow-sm" aria-label="معاينة سريعة">
+                    <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="p-3 pb-1.5">
+                <div class="flex items-center justify-between t-micro mb-1">
+                  <span class="flex items-center gap-0.5 font-bold text-amber-500">
+                    <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i> ${p.rating} <span class="font-normal opacity-75">(${p.reviews})</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    ${p.colors.map(c => `<span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color:${c.hex}"></span>`).join("")}
+                  </div>
+                </div>
+                <h4 onclick="openQuickView(${p.id})" class="font-bold t-card-title line-clamp-1 cursor-pointer">${p.name}</h4>
+              </div>
+            </div>
+            <div class="p-3 pt-1.5 flex items-center justify-between gap-1.5">
+              <div class="min-w-0">
+                <span class="font-display font-black t-price-lg block truncate" style="color: var(--brand-500);">${formatMoney(p.priceSAR)}</span>
+                <span class="t-micro line-through block truncate" style="color: var(--text-muted);">${formatMoney(p.oldPriceSAR)}</span>
+              </div>
+              <button onclick="openQuickView(${p.id})" class="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl t-micro font-bold text-white flex items-center gap-1 shrink-0 shadow-sm" style="background-color: var(--brand-500);">
+                <i data-lucide="shopping-bag" class="w-3 h-3"></i>
+                <span>أضف</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    function renderPhotoReviews() {
+      const grid = document.getElementById("photoReviewsGrid");
+      grid.innerHTML = PHOTO_REVIEWS.map((rev, idx) => `
+        <div onclick="openReviewLightbox(${idx})" class="sumu-card rounded-3xl overflow-hidden flex flex-col cursor-pointer group">
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img src="${rev.img}" alt="${rev.product}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/400x300/059669/ffffff?text=REVIEW'">
+            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-md text-white t-micro font-bold flex items-center gap-1">
+              <i data-lucide="zoom-in" class="w-3 h-3 text-amber-300"></i> معاينة
+            </span>
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between space-y-1.5">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="font-bold t-micro truncate">${rev.name} • <span class="font-normal" style="color: var(--text-muted);">${rev.city}</span></span>
+                <div class="flex text-amber-400 shrink-0">
+                  ${Array(rev.rating).fill('<i data-lucide="star" class="w-2.5 h-2.5 fill-amber-400"></i>').join("")}
+                </div>
+              </div>
+              <p class="t-micro line-clamp-2" style="color: var(--text-secondary);">"${rev.text}"</p>
+            </div>
+            <span class="t-micro font-bold pt-1.5 border-t block truncate" style="border-color: var(--border-subtle); color: var(--brand-500);">${rev.product}</span>
+          </div>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function openReviewLightbox(idx) {
+      const rev = PHOTO_REVIEWS[idx];
+      document.getElementById("photoLightboxBody").innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-display font-bold t-card-title">${rev.name} — ${rev.city}</h3>
+            <span class="t-micro" style="color: var(--brand-500);">${rev.product}</span>
+          </div>
+          <button onclick="closeAllOverlays()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-muted);">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="rounded-2xl overflow-hidden aspect-[4/3] mb-3 border" style="border-color: var(--border-subtle);">
+          <img src="${rev.img}" alt="${rev.product}" class="w-full h-full object-cover">
+        </div>
+        <p class="t-body" style="color: var(--text-secondary);">"${rev.text}"</p>
+      `;
+      lucide.createIcons();
+      openModal("photoLightboxModal");
+    }
+
+    function renderFaqSection() {
+      const box = document.getElementById("faqListContainer");
+      box.innerHTML = FAQ_DATA.map((item, i) => `
+        <div class="sumu-card rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(${i})" class="w-full px-4 py-3.5 text-right flex items-center justify-between gap-3 font-bold t-card-title">
+            <span>${item.q}</span>
+            <i id="faqArrow${i}" data-lucide="chevron-down" class="w-4 h-4 shrink-0 transition-transform duration-200"></i>
+          </button>
+          <div id="faqPanel${i}" class="hidden px-4 pb-3.5 t-micro" style="color: var(--text-secondary);">${item.a}</div>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function toggleFaq(i) {
+      const panel = document.getElementById(`faqPanel${i}`);
+      const arrow = document.getElementById(`faqArrow${i}`);
+      if (!panel) return;
+      const open = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      if (arrow) arrow.style.transform = open ? "rotate(180deg)" : "rotate(0deg)";
+    }
+
+    // =====================================================================
+    // QUICK VIEW, CART, COUPONS, WISHLIST & PRICING ORDER
+    // =====================================================================
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id) || PRODUCTS[0];
+      quickState = {
+        productId: p.id,
+        variant: p.variants[0] || "قياسي",
+        color: p.colors[0]?.name || "أساسي",
+        qty: 1
+      };
+      renderQuickViewBody(p);
+      openModal("quickViewModal");
+    }
+
+    function renderQuickViewBody(p) {
+      const wished = wishlistSet.has(p.id);
+      document.getElementById("quickViewBody").innerHTML = `
+        <div class="flex items-start justify-between gap-2.5 mb-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.img}" alt="${p.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border shrink-0" style="border-color: var(--border-subtle);">
+            <div class="min-w-0">
+              <span class="px-2 py-0.5 rounded-md t-micro font-extrabold text-white" style="background-color: var(--brand-500);">${p.badge}</span>
+              <h3 class="font-display font-extrabold t-card-title mt-1 truncate">${p.name}</h3>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="font-display font-black t-price-lg" style="color: var(--brand-500);">${formatMoney(p.priceSAR)}</span>
+                <span class="t-micro line-through" style="color: var(--text-muted);">${formatMoney(p.oldPriceSAR)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="toggleWishlist(${p.id}); renderQuickViewBody(PRODUCTS.find(x=>x.id===${p.id}))" class="w-8 h-8 rounded-full flex items-center justify-center border" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+              <i data-lucide="heart" class="w-3.5 h-3.5 ${wished ? 'fill-rose-500 text-rose-500' : ''}"></i>
+            </button>
+            <button onclick="closeAllOverlays()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-muted);">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <p class="t-micro mb-3.5" style="color: var(--text-secondary);">${p.desc}</p>
+        <div class="mb-3">
+          <label class="block t-micro font-bold mb-1.5">الخيار / المقاس: <span style="color: var(--brand-500);">${quickState.variant}</span></label>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.variants.map(v => {
+              const active = quickState.variant === v;
+              return `<button onclick="setQuickVar('${v.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-xl t-micro font-bold border" style="${active ? 'background-color: var(--brand-500); color: #fff; border-color: var(--brand-500);' : 'background-color: var(--bg-muted); border-color: var(--border-subtle);'}">${v}</button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block t-micro font-bold mb-1.5">اللون: <span style="color: var(--brand-500);">${quickState.color}</span></label>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.colors.map(c => {
+              const active = quickState.color === c.name;
+              return `
+                <button onclick="setQuickClr('${c.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-xl t-micro font-bold border flex items-center gap-1.5" style="${active ? 'border-color: var(--brand-500); background-color: var(--brand-50);' : 'background-color: var(--bg-muted); border-color: var(--border-subtle);'}">
+                  <span class="w-3 h-3 rounded-full border border-black/20" style="background-color:${c.hex}"></span>
+                  <span>${c.name}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+            <button onclick="changeQuickAmount(1)" class="w-5 h-5 font-black t-body flex items-center justify-center">+</button>
+            <span class="font-display font-black t-body min-w-[16px] text-center">${quickState.qty}</span>
+            <button onclick="changeQuickAmount(-1)" class="w-5 h-5 font-black t-body flex items-center justify-center">-</button>
+          </div>
+          <button onclick="confirmQuickItem()" class="flex-1 py-3 rounded-2xl font-bold t-body text-white shadow-lg flex items-center justify-center gap-1.5" style="background-color: var(--brand-500);">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>أضف للسلة • ${formatMoney(p.priceSAR * quickState.qty)}</span>
+          </button>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function setQuickVar(v) { quickState.variant = v; renderQuickViewBody(PRODUCTS.find(p => p.id === quickState.productId)); }
+    function setQuickClr(c) { quickState.color = c; renderQuickViewBody(PRODUCTS.find(p => p.id === quickState.productId)); }
+    function changeQuickAmount(d) { quickState.qty = Math.max(1, quickState.qty + d); renderQuickViewBody(PRODUCTS.find(p => p.id === quickState.productId)); }
+    function confirmQuickItem() {
+      const p = PRODUCTS.find(x => x.id === quickState.productId);
+      addItemToCart(p, `${quickState.variant} • ${quickState.color}`, quickState.qty);
+      closeAllOverlays();
+    }
+    function quickAdd(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      addItemToCart(p, `${p.variants[0]} • ${p.colors[0]?.name || "أساسي"}`, 1);
+    }
+
+    function addItemToCart(prod, variantLabel, qty) {
+      const found = cart.find(i => i.id === prod.id && i.variant === variantLabel);
+      if (found) found.qty += qty;
+      else cart.push({ id: prod.id, name: prod.name, variant: variantLabel, priceSAR: prod.priceSAR, qty, img: prod.img });
+      renderCartDrawer();
+      showToast(`تمت إضافة "${prod.name}" للسلة`);
+    }
+
+    function updateCartItemQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCartDrawer();
+    }
+
+    function removeCartItem(idx) {
+      if (!cart[idx]) return;
+      cart.splice(idx, 1);
+      renderCartDrawer();
+      showToast("تم حذف المنتج من السلة");
+    }
+
+    function applyCouponInput() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      if (code === "SUMU50") {
+        discountRate = 0.15;
+        activeCoupon = "SUMU50";
+        renderCartDrawer();
+        showToast("تم تطبيق كوبون SUMU50 (خصم 15%) 🎉");
+      } else if (code === "VIP20") {
+        discountRate = 0.20;
+        activeCoupon = "VIP20";
+        renderCartDrawer();
+        showToast("تم تطبيق كوبون VIP20 (خصم 20%) 👑");
+      } else {
+        showToast("جرّب الكوبون SUMU50 أو VIP20");
+      }
+    }
+
+    function getCartTotals() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotalSAR = cart.reduce((s, i) => s + (i.priceSAR * i.qty), 0);
+      const discountSAR = subtotalSAR * discountRate;
+      const totalSAR = Math.max(0, subtotalSAR - discountSAR);
+      const vatSAR = totalSAR - (totalSAR / 1.15);
+      return { count, subtotalSAR, discountSAR, totalSAR, vatSAR };
+    }
+
+    function renderCartDrawer() {
+      const { count, subtotalSAR, discountSAR, totalSAR, vatSAR } = getCartTotals();
+      const shipGoalSAR = CURRENCIES[activeCurrency].freeShipSAR;
+
+      document.getElementById("heroCartBadge").textContent = count;
+      document.getElementById("heroCartTotal").textContent = formatMoney(totalSAR);
+      document.getElementById("stickyCartBadge").textContent = count;
+      document.getElementById("drawerCartCount").textContent = count;
+
+      const remSAR = Math.max(0, shipGoalSAR - totalSAR);
+      const pct = Math.min(100, Math.round((totalSAR / shipGoalSAR) * 100));
+      document.getElementById("freeShippingFill").style.width = `${pct}%`;
+      document.getElementById("freeShippingMessage").textContent = remSAR === 0
+        ? "🎉 مبروك! حصلت على شحن مجاني"
+        : `أضف بقيمة ${formatMoney(remSAR)} للشحن المجاني`;
+
+      document.getElementById("cartSubtotalText").textContent = formatMoney(subtotalSAR);
+      const discLine = document.getElementById("cartDiscountLine");
+      if (discountRate > 0) {
+        discLine.classList.remove("hidden");
+        discLine.classList.add("flex");
+        document.getElementById("cartDiscountTitle").textContent = `الخصم (${activeCoupon}):`;
+        document.getElementById("cartDiscountValue").textContent = `-${formatMoney(discountSAR)}`;
+      } else {
+        discLine.classList.add("hidden");
+        discLine.classList.remove("flex");
+      }
+      document.getElementById("cartVatText").textContent = formatMoney(vatSAR);
+      document.getElementById("cartTotalText").textContent = formatMoney(totalSAR);
+
+      const container = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 t-micro" style="color: var(--text-muted);">السلة فارغة حالياً</div>`;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+            <img src="${item.img}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <h5 class="font-bold t-micro truncate">${item.name}</h5>
+              <span class="text-[10px] block truncate" style="color: var(--text-muted);">${item.variant}</span>
+              <span class="font-display font-extrabold t-micro mt-0.5 block" style="color: var(--brand-500);">${formatMoney(item.priceSAR * item.qty)}</span>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <button onclick="removeCartItem(${idx})" class="text-rose-500" aria-label="حذف"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              <div class="flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                <button onclick="updateCartItemQty(${idx}, 1)" class="w-4 h-4 font-bold t-micro flex items-center justify-center">+</button>
+                <span class="t-micro font-bold min-w-[12px] text-center">${item.qty}</span>
+                <button onclick="updateCartItemQty(${idx}, -1)" class="w-4 h-4 font-bold t-micro flex items-center justify-center">-</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+      lucide.createIcons();
+    }
+
+    function toggleWishlist(id) {
+      if (wishlistSet.has(id)) {
+        wishlistSet.delete(id);
+        showToast("تمت الإزالة من المفضلة");
+      } else {
+        wishlistSet.add(id);
+        showToast("تمت الإضافة إلى المفضلة ❤️");
+      }
+      renderWishlistDrawer();
+      renderCatalogGrid();
+    }
+
+    function renderWishlistDrawer() {
+      const count = wishlistSet.size;
+      document.getElementById("heroWishBadge").textContent = count;
+      document.getElementById("drawerWishCount").textContent = count;
+      const list = document.getElementById("wishlistItemsList");
+      const items = PRODUCTS.filter(p => wishlistSet.has(p.id));
+      if (items.length === 0) {
+        list.innerHTML = `<div class="text-center py-10 t-micro" style="color: var(--text-muted);">لا توجد منتجات في المفضلة</div>`;
+        return;
+      }
+      list.innerHTML = items.map(p => `
+        <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl border" style="background-color: var(--bg-muted); border-color: var(--border-subtle);">
+          <img src="${p.img}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+          <div class="flex-1 min-w-0">
+            <h5 class="font-bold t-micro truncate">${p.name}</h5>
+            <span class="font-display font-extrabold t-micro block" style="color: var(--brand-500);">${formatMoney(p.priceSAR)}</span>
+            <button onclick="closeAllOverlays(); quickAdd(${p.id}); openCartDrawer();" class="mt-1 px-2.5 py-0.5 rounded-lg text-[10px] font-bold text-white" style="background-color: var(--brand-500);">نقل للسلة</button>
+          </div>
+          <button onclick="toggleWishlist(${p.id})" class="text-rose-500 p-1" aria-label="إزالة"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function openPlanOrderModal(planKey = "pro") {
+      const sel = document.getElementById("orderPlanSelect");
+      if (sel && PLAN_PRICES_SAR[planKey]) sel.value = planKey;
+      updateOrderPlanSummary();
+      openModal("planOrderModal");
+    }
+
+    function updateOrderPlanSummary() {
+      const sel = document.getElementById("orderPlanSelect");
+      const disp = document.getElementById("orderPlanPriceDisplay");
+      if (!sel || !disp) return;
+      disp.textContent = formatMoney(PLAN_PRICES_SAR[sel.value] || 790);
+    }
+
+    function submitMerchantOrder(e) {
+      e.preventDefault();
+      closeAllOverlays();
+      showToast("🎉 تم استلام طلب الترخيص بنجاح");
+    }
+
+    // =====================================================================
+    // BOTTOM STORE STATS & MERCHANT CONTROL PANEL
+    // =====================================================================
+    function renderStoreStats() {
+      const fmt = n => Number(n).toLocaleString("en-US");
+      document.getElementById("statVisitorsCount").textContent = fmt(storeStats.visitors);
+      document.getElementById("statVerifiedSalesCount").textContent = fmt(storeStats.verifiedSales);
+      document.getElementById("statStoreLikesCount").textContent = fmt(storeStats.likes);
+      document.getElementById("storeLikePillCount").textContent = fmt(storeStats.likes);
+      document.getElementById("storeLikeHeartIcon")?.classList.toggle("fill-rose-500", storeLiked);
+      const lbl = document.getElementById("storeLikeBtnLabel");
+      if (lbl) lbl.textContent = storeLiked ? "تم الإعجاب" : "إعجاب بالمتجر";
+    }
+
+    function toggleStoreLike() {
+      storeLiked = !storeLiked;
+      storeStats.likes += storeLiked ? 1 : -1;
+      const btn = document.getElementById("storeLikeBtn");
+      if (btn) {
+        btn.classList.remove("like-pop");
+        void btn.offsetWidth;
+        btn.classList.add("like-pop");
+      }
+      renderStoreStats();
+      showToast(storeLiked ? "شكراً لإعجابك بالمتجر ❤️" : "تم إلغاء الإعجاب");
+    }
+
+    function switchThemePalette(palette) {
+      document.body.setAttribute("data-theme", palette);
+      isDarkMode = palette === "luxury";
+      renderModeIcons();
+      const names = { classic: "كلاسيك", luxury: "فاخر ذهبي", vibrant: "عصري حيوي" };
+      showToast(`تم تفعيل النمط: ${names[palette]}`);
+    }
+
+    function openMerchantPanel() {
+      openModal("merchantPanelModal");
+    }
+
+    function setMerchantFlag(key, val) {
+      merchantFlags[key] = Boolean(val);
+      applyMerchantFlags();
+      showToast(val ? "تم تفعيل الخيار" : "تم إيقاف الخيار");
+    }
+
+    function applyMerchantFlags() {
+      document.getElementById("topPromoBar")?.classList.toggle("hidden", !merchantFlags.promoBar);
+      document.getElementById("heroCenterBrand")?.classList.toggle("hidden", !merchantFlags.adaptiveTone);
+      updateHeroLuminanceContrast();
+      handleScrollStickyHeader();
+      document.getElementById("modeCurrencyControls")?.classList.toggle("hidden", !merchantFlags.modeCurrency);
+      document.getElementById("stickyModeCurrencyControls")?.classList.toggle("hidden", !merchantFlags.modeCurrency);
+      if (!merchantFlags.modeCurrency) document.getElementById("heroCurrencyMenu")?.classList.add("hidden");
+      document.getElementById("flashDealsSection")?.classList.toggle("hidden", !merchantFlags.flashSection);
+      document.getElementById("bundleBuilderSection")?.classList.toggle("hidden", !merchantFlags.bundleSection);
+      document.getElementById("shoppableReelsSection")?.classList.toggle("hidden", !merchantFlags.reelsSection);
+      document.getElementById("photoReviewsSection")?.classList.toggle("hidden", !merchantFlags.photoSection);
+      document.getElementById("storeStatsSection")?.classList.toggle("hidden", !merchantFlags.statsSection);
+
+      const pairs = [
+        ["togglePromoBar", merchantFlags.promoBar],
+        ["toggleAdaptiveTone", merchantFlags.adaptiveTone],
+        ["toggleStickyHeader", merchantFlags.stickyHeader],
+        ["toggleModeCurrency", merchantFlags.modeCurrency],
+        ["toggleFlashSection", merchantFlags.flashSection],
+        ["toggleBundleSection", merchantFlags.bundleSection],
+        ["toggleReelsSection", merchantFlags.reelsSection],
+        ["togglePhotoSection", merchantFlags.photoSection],
+        ["toggleStatsSection", merchantFlags.statsSection]
+      ];
+      pairs.forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (el) el.checked = v;
+      });
+    }
+
+    function resetMerchantSettings() {
+      merchantFlags = { ...DEFAULT_FLAGS };
+      activeCurrency = "SAR";
+      switchThemePalette("classic");
+      renderCurrencyMenus();
+      renderFlashDeals();
+      renderBundleBuilder();
+      renderReelsRow();
+      renderCatalogGrid();
+      renderCartDrawer();
+      renderWishlistDrawer();
+      updateOrderPlanSummary();
+      applyMerchantFlags();
+      showToast("تمت استعادة الإعدادات الافتراضية");
+    }
+
+    function startPromoCountdown() {
+      let secs = (6 * 3600) + (44 * 60) + 18;
+      setInterval(() => {
+        if (secs <= 0) secs = 6 * 3600;
+        secs--;
+        const h = String(Math.floor(secs / 3600)).padStart(2, "0");
+        const m = String(Math.floor((secs % 3600) / 60)).padStart(2, "0");
+        const s = String(secs % 60).padStart(2, "0");
+        ["promoH", "flashH"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = h; });
+        ["promoM", "flashM"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = m; });
+        ["promoS", "flashS"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = s; });
+      }, 1000);
+    }
+
+    function copyPromoCode(code) {
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(`تم نسخ الكوبون (${code})`);
+    }
+
+    function openCartDrawer() {
+      closeAllOverlays(false);
+      document.getElementById("sumuBackdrop").classList.add("active");
+      document.getElementById("cartDrawer").classList.add("active");
+    }
+
+    function openWishlistDrawer() {
+      closeAllOverlays(false);
+      document.getElementById("sumuBackdrop").classList.add("active");
+      document.getElementById("wishlistDrawer").classList.add("active");
+    }
+
+    function openCheckoutModal() {
+      const { totalSAR } = getCartTotals();
+      document.getElementById("checkoutFinalAmount").textContent = formatMoney(totalSAR);
+      openModal("checkoutModal");
+    }
+
+    function completeCheckoutSimulation(e) {
+      e.preventDefault();
+      closeAllOverlays();
+      showToast("🎉 تم تأكيد طلب المعاينة بنجاح");
+    }
+
+    function openModal(id) {
+      closeAllOverlays(false);
+      document.getElementById("sumuBackdrop").classList.add("active");
+      document.getElementById(id).classList.add("active");
+    }
+
+    function closeAllOverlays(hideBackdrop = true) {
+      if (hideBackdrop) document.getElementById("sumuBackdrop").classList.remove("active");
+      document.querySelectorAll(".sumu-drawer").forEach(d => d.classList.remove("active"));
+      document.querySelectorAll(".sumu-modal").forEach(m => m.classList.remove("active"));
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("sumuToast");
+      document.getElementById("sumuToastMsg").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>

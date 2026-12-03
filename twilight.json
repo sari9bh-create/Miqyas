@@ -1,0 +1,1552 @@
+{
+  "type": "react",
+  "name": {
+    "ar": "ثيم مقياس | MEQYAS",
+    "en": "MEQYAS Ultimate Theme"
+  },
+  "description": {
+    "ar": "ثيم متجر احترافي متوافق مع محرك Twilight React لمتاجر سلة، يتميز بنظام البنر الرئيسي الذكي (صورة/فيديو)، التسوق بالفيديو التفاعلي، وشريط الإعلانات المزدوج.",
+    "en": "A luxury Salla Twilight React storefront theme featuring Smart Hero Media (Image/Video/Hybrid), Shoppable Video Commerce, and Dual-Mode Announcement Bar."
+  },
+  "repository": "https://github.com/sumu-theme/sumu-salla-twilight-react",
+  "support_url": "https://sumu-theme.sa/support",
+  "author_email": "care@sumu-theme.sa",
+  "features": [
+    "fonts",
+    "color",
+    "mega-menu",
+    "breadcrumb",
+    "component-featured-products",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-photos-slider",
+    "component-products-slider",
+    "component-store-features",
+    "component-testimonials",
+    "component-youtube"
+  ],
+  "settings": [
+    {
+      "id": "section_title_identity",
+      "type": "static",
+      "format": "title",
+      "label": "إعدادات الهوية والألوان — Identity & Palette"
+    },
+    {
+      "id": "sumu_palette",
+      "label": "نمط الهوية اللونية للثيم",
+      "description": "اختر من بين الأنماط الثلاثة المعتمدة لهوية مقياس (كلاسيك، فاخر ذهبي، عصري حيوي)",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "classic",
+      "options": [
+        { "label": "كلاسيك (زمردي وسليت)", "value": "classic" },
+        { "label": "فاخر ذهبي (داكن وذهبي)", "value": "luxury" },
+        { "label": "عصري حيوي (بنفسجي حديث)", "value": "vibrant" }
+      ]
+    },
+    {
+      "id": "sumu_dark_mode_default",
+      "label": "تفعيل الوضع الداكن افتراضياً",
+      "type": "boolean",
+      "format": "switch",
+      "value": false
+    },
+    {
+      "id": "sumu_allow_theme_toggle",
+      "label": "السماح للعميل بالتبديل بين الوضع الليلي والنهاري",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "sumu_primary_color",
+      "label": "اللون الأساسي المخصص (اختياري)",
+      "type": "string",
+      "format": "color",
+      "value": "#059669"
+    },
+    {
+      "id": "sumu_secondary_color",
+      "label": "اللون الثانوي المخصص",
+      "type": "string",
+      "format": "color",
+      "value": "#d4af37"
+    },
+    {
+      "id": "sumu_button_color",
+      "label": "لون الأزرار الرئيسية",
+      "type": "string",
+      "format": "color",
+      "value": "#059669"
+    },
+    {
+      "id": "sumu_bg_color",
+      "label": "لون خلفية المتجر العامة",
+      "type": "string",
+      "format": "color",
+      "value": "#f4f6f9"
+    },
+    {
+      "id": "sumu_font_family",
+      "label": "الخط العربي المعتمد",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "cairo_tajawal",
+      "options": [
+        { "label": "Cairo + Tajawal (افتراضي مقياس)", "value": "cairo_tajawal" },
+        { "label": "Tajawal فقط", "value": "tajawal" },
+        { "label": "Cairo فقط", "value": "cairo" }
+      ]
+    },
+    {
+      "id": "sumu_border_radius",
+      "label": "استدارة الحواف والزوايا",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "rounded",
+      "options": [
+        { "label": "ناعمة فاخرة (24px)", "value": "rounded" },
+        { "label": "متوازنة (14px)", "value": "balanced" },
+        { "label": "حادة هندسية (6px)", "value": "sharp" }
+      ]
+    },
+    {
+      "id": "divider_identity",
+      "type": "static",
+      "format": "line"
+    },
+    {
+      "id": "section_title_header",
+      "type": "static",
+      "format": "title",
+      "label": "إعدادات الهيدر والترويسة — Header & Sticky Navigation"
+    },
+    {
+      "id": "header_is_sticky",
+      "label": "تفعيل الهيدر المصغر الثابت عند التمرير",
+      "description": "يظهر شريط تنقل أنيق ومصغر بعد تجاوز البنر الرئيسي دون التداخل مع شريط الإعلانات",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "header_logo_size",
+      "label": "ارتفاع شعار المتجر (بكسل)",
+      "type": "number",
+      "minimum": 28,
+      "maximum": 64,
+      "value": 36
+    },
+    {
+      "id": "header_show_search",
+      "label": "إظهار أيقونة البحث في الهيدر",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "header_show_account",
+      "label": "إظهار حساب العميل في الهيدر",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "header_show_wishlist",
+      "label": "إظهار أيقونة المفضلة في الهيدر",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "header_show_cart",
+      "label": "إظهار أيقونة السلة والعداد",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "header_show_cart_total",
+      "label": "إظهار إجمالي السلة بجانب الأيقونة",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "header_show_currency",
+      "label": "إظهار مبدّل العملة والدولة",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "header_bg_color",
+      "label": "لون خلفية الهيدر الثابت",
+      "type": "string",
+      "format": "color",
+      "value": "#ffffff"
+    },
+    {
+      "id": "header_text_color",
+      "label": "لون نصوص الهيدر",
+      "type": "string",
+      "format": "color",
+      "value": "#0f172a"
+    },
+    {
+      "id": "divider_header",
+      "type": "static",
+      "format": "line"
+    },
+    {
+      "id": "section_title_announcement",
+      "type": "static",
+      "format": "title",
+      "label": "إعدادات شريط الإعلانات والأخبار العلوي — Announcement Bar"
+    },
+    {
+      "id": "announcement_enabled",
+      "label": "تفعيل شريط الإعلانات والأخبار العلوي",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "announcement_mode",
+      "label": "وضع عرض شريط الإعلانات",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "ticker",
+      "options": [
+        { "label": "وضع متحرك (شريط إخباري RTL)", "value": "ticker" },
+        { "label": "وضع ثابت (رسالة واحدة)", "value": "static" }
+      ]
+    },
+    {
+      "id": "announcement_height",
+      "label": "ارتفاع شريط الإعلانات",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "compact",
+      "options": [
+        { "label": "مضغوط صغير (30px)", "value": "compact" },
+        { "label": "قياسي رفيع (36px)", "value": "slim" }
+      ]
+    },
+    {
+      "id": "announcement_font_weight",
+      "label": "نمط خط شريط الإعلانات",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "bold",
+      "options": [
+        { "label": "عريض ثابت (Bold)", "value": "bold" },
+        { "label": "عادي ثابت (Normal)", "value": "normal" }
+      ]
+    },
+    {
+      "id": "announcement_bg_color",
+      "label": "لون خلفية شريط الإعلانات",
+      "type": "string",
+      "format": "color",
+      "value": "#091124"
+    },
+    {
+      "id": "announcement_text_color",
+      "label": "لون نص شريط الإعلانات",
+      "type": "string",
+      "format": "color",
+      "value": "#ffffff"
+    },
+    {
+      "id": "announcement_ticker_speed",
+      "label": "سرعة حركة الشريط الإخباري (بالثواني للدورة)",
+      "type": "number",
+      "minimum": 8,
+      "maximum": 60,
+      "value": 24
+    },
+    {
+      "id": "announcement_pause_on_hover",
+      "label": "إيقاف الحركة عند تمرير المؤشر أو اللمس",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "announcement_message_duration",
+      "label": "مدة ظهور كل رسالة إعلانية (ثوانٍ)",
+      "type": "number",
+      "minimum": 3,
+      "maximum": 30,
+      "value": 5
+    },
+    {
+      "id": "announcement_static_text",
+      "label": "نص الإعلان الثابت",
+      "type": "string",
+      "format": "text",
+      "value": "شحن مجاني للطلبات فوق 299 ر.س • استخدم كود MEQYAS15 لخصم 15%"
+    },
+    {
+      "id": "announcement_static_link",
+      "label": "رابط الإعلان الثابت",
+      "type": "string",
+      "format": "url",
+      "value": "/offers"
+    },
+    {
+      "id": "announcement_items",
+      "label": "قائمة الرسائل الإعلانية (للوضع المتحرك)",
+      "type": "collection",
+      "item_label": "رسالة إعلانية",
+      "minLength": 1,
+      "maxLength": 10,
+      "fields": [
+        {
+          "id": "announcement_items.text",
+          "label": "نص الإعلان",
+          "type": "string",
+          "format": "text",
+          "value": "شحن سريع ومجاني للطلبات فوق 299 ر.س"
+        },
+        {
+          "id": "announcement_items.link",
+          "label": "رابط الإعلان (اختياري)",
+          "type": "string",
+          "format": "url",
+          "value": "/offers"
+        },
+        {
+          "id": "announcement_items.badge",
+          "label": "وسم مختصر (اختياري)",
+          "type": "string",
+          "format": "text",
+          "value": "جديد"
+        }
+      ]
+    },
+    {
+      "id": "divider_announcement",
+      "type": "static",
+      "format": "line"
+    },
+    {
+      "id": "section_title_products",
+      "type": "static",
+      "format": "title",
+      "label": "إعدادات المنتجات والشحن المجاني — Products & Shipping"
+    },
+    {
+      "id": "free_shipping_enabled",
+      "label": "تفعيل شريط تقدم الشحن المجاني في السلة",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "free_shipping_threshold",
+      "label": "الحد الأدنى للشحن المجاني (بعملة المتجر الأساسية)",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "value": 299
+    },
+    {
+      "id": "products_desktop_cols",
+      "label": "عدد أعمدة المنتجات على الكمبيوتر",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "4",
+      "options": [
+        { "label": "4 أعمدة", "value": "4" },
+        { "label": "3 أعمدة", "value": "3" }
+      ]
+    },
+    {
+      "id": "products_mobile_cols",
+      "label": "عدد أعمدة المنتجات على الجوال",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "2",
+      "options": [
+        { "label": "عمودان (الأفضل للتحويل)", "value": "2" },
+        { "label": "عمود واحد كبير", "value": "1" }
+      ]
+    },
+    {
+      "id": "product_card_style",
+      "label": "شكل بطاقة المنتج",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "sumu_rounded",
+      "options": [
+        { "label": "بطاقة مقياس الفاخرة", "value": "sumu_rounded" },
+        { "label": "بطاقة تحريرية بسيطة", "value": "editorial" },
+        { "label": "بطاقة مضغوطة", "value": "compact" }
+      ]
+    },
+    {
+      "id": "product_show_rating",
+      "label": "إظهار تقييم النجوم على البطاقة",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "product_show_old_price",
+      "label": "إظهار السعر السابق المشطوب",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "product_show_discount",
+      "label": "إظهار نسبة الخصم",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "product_show_wishlist",
+      "label": "إظهار زر الإضافة للمفضلة",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "divider_products",
+      "type": "static",
+      "format": "line"
+    },
+    {
+      "id": "section_title_videos",
+      "type": "static",
+      "format": "title",
+      "label": "إعدادات التسوق بالفيديو — Video Commerce"
+    },
+    {
+      "id": "videos_page_title",
+      "label": "عنوان صفحة الفيديوهات المخصصة (/videos)",
+      "type": "string",
+      "format": "text",
+      "value": "تسوّق بالفيديو"
+    },
+    {
+      "id": "videos_autoplay_muted",
+      "label": "تشغيل الفيديو الظاهر تلقائياً مع كتم الصوت افتراضياً",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "divider_videos",
+      "type": "static",
+      "format": "line"
+    },
+    {
+      "id": "section_title_hero_trust",
+      "type": "static",
+      "format": "title",
+      "label": "أيقونات الثقة والتفاعل في هيدر البنر — Hero Trust & Like Icons"
+    },
+    {
+      "id": "hero_trust_badges_enabled",
+      "label": "إظهار أيقونات الثقة والتقييم والإعجاب في هيدر البنر الرئيسي",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "hero_trust_authenticity_label",
+      "label": "عنوان بطاقة الأصالة (تفتح عند الضغط)",
+      "type": "string",
+      "format": "text",
+      "value": "ضمان الأصالة 100%"
+    },
+    {
+      "id": "hero_trust_shipping_label",
+      "label": "عنوان بطاقة الشحن السريع (تفتح عند الضغط)",
+      "type": "string",
+      "format": "text",
+      "value": "شحن سريع ومجاني"
+    },
+    {
+      "id": "hero_trust_rating_label",
+      "label": "عنوان بطاقة التقييم (تفتح عند الضغط)",
+      "type": "string",
+      "format": "text",
+      "value": "تقييم العملاء"
+    },
+    {
+      "id": "hero_trust_like_enabled",
+      "label": "تفعيل زر الإعجاب بالمتجر وتأثير القلب الأبيض",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "divider_hero_trust",
+      "type": "static",
+      "format": "line"
+    },
+    {
+      "id": "section_title_footer",
+      "type": "static",
+      "format": "title",
+      "label": "إعدادات الهيدر السفلي ووسائل الدفع — Footer & Payment Logos"
+    },
+    {
+      "id": "show_back_to_top",
+      "label": "إظهار زر الصعود للأعلى العائم",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_style",
+      "label": "نمط تصميم الهيدر السفلي (Footer)",
+      "type": "items",
+      "format": "dropdown-list",
+      "selected": "dark_editorial",
+      "options": [
+        { "label": "داكن معماري فاخر (موصى به)", "value": "dark_editorial" },
+        { "label": "متدرج بلون هوية المتجر", "value": "brand_tint" },
+        { "label": "فاتح متطابق مع خلفية البطاقات", "value": "surface" }
+      ]
+    },
+    {
+      "id": "footer_bg_color",
+      "label": "لون خلفية الهيدر السفلي المخصص",
+      "type": "string",
+      "format": "color",
+      "value": "#091124"
+    },
+    {
+      "id": "footer_text_color",
+      "label": "لون نصوص الهيدر السفلي المخصص",
+      "type": "string",
+      "format": "color",
+      "value": "#f8fafc"
+    },
+    {
+      "id": "footer_tagline",
+      "label": "نبذة المتجر في الهيدر السفلي",
+      "type": "string",
+      "format": "textarea",
+      "value": ""
+    },
+    {
+      "id": "footer_phone",
+      "label": "رقم الهاتف أو الرقم الموحد",
+      "type": "string",
+      "format": "text",
+      "value": ""
+    },
+    {
+      "id": "footer_whatsapp",
+      "label": "رقم الواتساب لخدمة العملاء (مع رمز الدولة)",
+      "type": "string",
+      "format": "text",
+      "value": ""
+    },
+    {
+      "id": "footer_instagram",
+      "label": "رابط حساب انستقرام",
+      "type": "string",
+      "format": "url",
+      "value": ""
+    },
+    {
+      "id": "footer_x",
+      "label": "رابط حساب منصة X",
+      "type": "string",
+      "format": "url",
+      "value": ""
+    },
+    {
+      "id": "footer_tiktok",
+      "label": "رابط حساب تيك توك",
+      "type": "string",
+      "format": "url",
+      "value": ""
+    },
+    {
+      "id": "footer_show_cr_vat",
+      "label": "إظهار صندوق السجل التجاري والرقم الضريبي والتوثيق",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_show_payments",
+      "label": "إظهار شريط شعارات وسائل الدفع المعتمدة",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_mada",
+      "label": "إظهار شعار مدى (mada)",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_apple",
+      "label": "إظهار شعار Apple Pay",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_visa",
+      "label": "إظهار شعار Visa",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_mastercard",
+      "label": "إظهار شعار Mastercard",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_tabby",
+      "label": "إظهار شعار تابي (Tabby)",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_tamara",
+      "label": "إظهار شعار تمارا (Tamara)",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_stcpay",
+      "label": "إظهار شعار STC Pay",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_pay_cod",
+      "label": "إظهار شعار الدفع عند الاستلام",
+      "type": "boolean",
+      "format": "switch",
+      "value": true
+    },
+    {
+      "id": "footer_copyright_text",
+      "label": "نص حقوق النشر المخصص (اختياري)",
+      "type": "string",
+      "format": "text",
+      "value": ""
+    }
+  ],
+  "components": [
+    {
+      "key": "sumu-hero-media",
+      "title": {
+        "ar": "البنر الرئيسي الذكي (صورة أو فيديو)",
+        "en": "SUMU Smart Hero Media (Image / Video)"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.sumu-hero-media",
+      "fields": [
+        {
+          "id": "hero_enabled",
+          "label": "تفعيل البنر الرئيسي",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "hero_height",
+          "label": "ارتفاع البنر الرئيسي",
+          "type": "items",
+          "format": "dropdown-list",
+          "value": "standard",
+          "options": [
+            { "label": "قياسي متوازن (74vh)", "value": "standard" },
+            { "label": "مضغوط (56vh)", "value": "compact" },
+            { "label": "سينمائي كامل (86vh)", "value": "cinematic" }
+          ]
+        },
+        {
+          "id": "hero_autoplay",
+          "label": "تشغيل التنقل التلقائي بين الشرائح",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "hero_autoplay_speed",
+          "label": "مدة عرض كل شريحة (مللي ثانية)",
+          "type": "number",
+          "minimum": 3000,
+          "maximum": 20000,
+          "value": 7000
+        },
+        {
+          "id": "hero_pause_on_interact",
+          "label": "إيقاف التنقل التلقائي عند تفاعل العميل",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "slides",
+          "label": "شرائح البنر الرئيسي",
+          "type": "collection",
+          "item_label": "شريحة بنر",
+          "minLength": 1,
+          "maxLength": 6,
+          "fields": [
+            {
+              "id": "slides.media_mode",
+              "label": "وضع العرض المرئي",
+              "type": "items",
+              "format": "dropdown-list",
+              "value": "image_and_video",
+              "options": [
+                { "label": "صورة ثابتة", "value": "image" },
+                { "label": "فيديو متحرك", "value": "video" },
+                { "label": "صورة وفيديو معاً", "value": "image_and_video" }
+              ]
+            },
+            {
+              "id": "slides.image_and_video_behavior",
+              "label": "سلوك وضع الصورة والفيديو معاً",
+              "type": "items",
+              "format": "dropdown-list",
+              "value": "image_then_video",
+              "options": [
+                { "label": "عرض الصورة أولاً ثم الانتقال السلس للفيديو", "value": "image_then_video" },
+                { "label": "استخدام الصورة كغلاف (Poster) للفيديو", "value": "poster_for_video" }
+              ]
+            },
+            {
+              "id": "slides.transition_delay_sec",
+              "label": "مدة ظهور الصورة قبل الانتقال للفيديو (ثوانٍ)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "value": 2
+            },
+            {
+              "id": "slides.transition_duration_ms",
+              "label": "مدة حركة الانتقال بين الصورة والفيديو (مللي ثانية)",
+              "type": "number",
+              "minimum": 200,
+              "maximum": 2000,
+              "value": 750
+            },
+            {
+              "id": "slides.image",
+              "label": "الصورة الرئيسية / صورة الغلاف (الكمبيوتر)",
+              "type": "string",
+              "format": "image",
+              "value": ""
+            },
+            {
+              "id": "slides.mobile_image",
+              "label": "صورة مخصصة للجوال (اختياري)",
+              "type": "string",
+              "format": "image",
+              "value": ""
+            },
+            {
+              "id": "slides.video_desktop_url",
+              "label": "رابط الفيديو للكمبيوتر (MP4 / WebM / CDN)",
+              "description": "أدخل رابط فيديو مباشر MP4/WebM مستضاف على CDN سريع (راجع دليل التركيب)",
+              "type": "string",
+              "format": "url",
+              "value": ""
+            },
+            {
+              "id": "slides.video_mobile_url",
+              "label": "رابط الفيديو للجوال (اختياري)",
+              "type": "string",
+              "format": "url",
+              "value": ""
+            },
+            {
+              "id": "slides.video_fit",
+              "label": "ملاءمة الوسيط داخل البنر",
+              "type": "items",
+              "format": "dropdown-list",
+              "value": "cover",
+              "options": [
+                { "label": "تغطية كاملة بدون فراغات (Cover)", "value": "cover" },
+                { "label": "احتواء كامل بدون قص (Contain)", "value": "contain" }
+              ]
+            },
+            {
+              "id": "slides.video_position",
+              "label": "موضع تركيز الصورة والفيديو",
+              "type": "items",
+              "format": "dropdown-list",
+              "value": "center",
+              "options": [
+                { "label": "المنتصف", "value": "center" },
+                { "label": "الأعلى", "value": "top" },
+                { "label": "الأسفل", "value": "bottom" }
+              ]
+            },
+            {
+              "id": "slides.video_loop",
+              "label": "تكرار الفيديو تلقائياً (Loop)",
+              "type": "boolean",
+              "format": "switch",
+              "value": true
+            },
+            {
+              "id": "slides.video_show_sound_toggle",
+              "label": "إظهار زر التحكم بالصوت",
+              "type": "boolean",
+              "format": "switch",
+              "value": true
+            },
+            {
+              "id": "slides.overlay_opacity",
+              "label": "شدة طبقة التعتيم فوق الوسيط (%)",
+              "type": "number",
+              "minimum": 0,
+              "maximum": 85,
+              "value": 52
+            },
+            {
+              "id": "slides.text_alignment",
+              "label": "موضع النصوص والأزرار",
+              "type": "items",
+              "format": "dropdown-list",
+              "value": "start",
+              "options": [
+                { "label": "يمين (بداية RTL)", "value": "start" },
+                { "label": "المنتصف", "value": "center" },
+                { "label": "يسار (نهاية RTL)", "value": "end" }
+              ]
+            },
+            {
+              "id": "slides.badge",
+              "label": "شارة البنر العلوية",
+              "type": "string",
+              "format": "text",
+              "value": "تشكيلة مقياس المختارة"
+            },
+            {
+              "id": "slides.title",
+              "label": "العنوان الرئيسي",
+              "type": "string",
+              "format": "text",
+              "value": "فخامة التفاصيل في كل قطعة"
+            },
+            {
+              "id": "slides.subtitle",
+              "label": "الوصف التسويقي",
+              "type": "string",
+              "format": "textarea",
+              "value": "تسوق أحدث الإصدارات والعروض الحصرية بتجربة سريعة ومصممة لراحتك."
+            },
+            {
+              "id": "slides.primary_cta_text",
+              "label": "نص الزر الرئيسي",
+              "type": "string",
+              "format": "text",
+              "value": "تسوّق الآن"
+            },
+            {
+              "id": "slides.primary_cta_url",
+              "label": "رابط الزر الرئيسي",
+              "type": "string",
+              "format": "url",
+              "value": "/products"
+            },
+            {
+              "id": "slides.secondary_cta_text",
+              "label": "نص الزر الثانوي",
+              "type": "string",
+              "format": "text",
+              "value": "تسوّق بالفيديو"
+            },
+            {
+              "id": "slides.secondary_cta_url",
+              "label": "رابط الزر الثانوي",
+              "type": "string",
+              "format": "url",
+              "value": "/videos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sumu-categories",
+      "title": {
+        "ar": "الأقسام المميزة (شريط التصنيفات)",
+        "en": "SUMU Featured Categories Strip"
+      },
+      "icon": "sicon-grid",
+      "path": "home.sumu-categories",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار القسم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "الأقسام المميزة"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف الفرعي",
+          "type": "string",
+          "format": "text",
+          "value": "تصفية فورية للمنتجات حسب التصنيف"
+        },
+        {
+          "id": "categories",
+          "label": "اختر التصنيفات",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "categories",
+          "multichoice": true,
+          "value": []
+        }
+      ]
+    },
+    {
+      "key": "sumu-flash-deals",
+      "title": {
+        "ar": "صفقات الفلاش والعروض المحدودة",
+        "en": "SUMU Flash Deals"
+      },
+      "icon": "sicon-flash",
+      "path": "home.sumu-flash-deals",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار القسم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "صفقات الفلاش اليومية"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف الفرعي",
+          "type": "string",
+          "format": "text",
+          "value": "عروض محدودة الوقت مع مؤشر المخزون المباشر"
+        },
+        {
+          "id": "countdown_end",
+          "label": "تاريخ انتهاء العرض (ISO أو YYYY-MM-DD HH:mm)",
+          "type": "string",
+          "format": "text",
+          "value": ""
+        },
+        {
+          "id": "products",
+          "label": "منتجات صفقات الفلاش",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "products",
+          "multichoice": true,
+          "value": []
+        }
+      ]
+    },
+    {
+      "key": "sumu-bundle-builder",
+      "title": {
+        "ar": "صمّم باقتك الذكية",
+        "en": "SUMU Smart Bundle Builder"
+      },
+      "icon": "sicon-gift",
+      "path": "home.sumu-bundle-builder",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار القسم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "صمّم باقتك الذكية"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف التسويقي (يجب أن يطابق قواعد الخصم في عروض سلة)",
+          "type": "string",
+          "format": "text",
+          "value": "أضف منتجين أو 3 منتجات للسلة واستفد من عروض الباقات المفعلة"
+        },
+        {
+          "id": "tier_2_discount",
+          "label": "نسبة الخصم الإرشادية عند اختيار منتجين (%)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 80,
+          "value": 15
+        },
+        {
+          "id": "tier_3_discount",
+          "label": "نسبة الخصم الإرشادية عند اختيار 3 منتجات (%)",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 80,
+          "value": 25
+        },
+        {
+          "id": "products",
+          "label": "المنتجات المؤهلة للباقة",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "products",
+          "multichoice": true,
+          "value": []
+        }
+      ]
+    },
+    {
+      "key": "sumu-video-commerce",
+      "title": {
+        "ar": "تسوّق بالفيديو (Video Commerce)",
+        "en": "SUMU Shoppable Video Commerce"
+      },
+      "icon": "sicon-play",
+      "path": "home.sumu-video-commerce",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار قسم تسوّق بالفيديو",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "تسوّق بالفيديو"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف الفرعي",
+          "type": "string",
+          "format": "text",
+          "value": "شاهد تفاصيل المنتجات بالفيديو وأضفها مباشرة للسلة"
+        },
+        {
+          "id": "max_items",
+          "label": "الحد الأقصى للفيديوهات المعروضة",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 20,
+          "value": 20
+        },
+        {
+          "id": "videos",
+          "label": "قائمة الفيديوهات القابلة للتسوق",
+          "type": "collection",
+          "item_label": "فيديو قابل للتسوق",
+          "minLength": 1,
+          "maxLength": 20,
+          "fields": [
+            {
+              "id": "videos.is_active",
+              "label": "تفعيل الفيديو",
+              "type": "boolean",
+              "format": "switch",
+              "value": true
+            },
+            {
+              "id": "videos.featured",
+              "label": "فيديو مميز",
+              "type": "boolean",
+              "format": "switch",
+              "value": false
+            },
+            {
+              "id": "videos.sort_order",
+              "label": "ترتيب الظهور",
+              "type": "number",
+              "minimum": 1,
+              "maximum": 100,
+              "value": 1
+            },
+            {
+              "id": "videos.title",
+              "label": "عنوان الفيديو",
+              "type": "string",
+              "format": "text",
+              "value": ""
+            },
+            {
+              "id": "videos.description",
+              "label": "وصف قصير",
+              "type": "string",
+              "format": "textarea",
+              "value": ""
+            },
+            {
+              "id": "videos.video_url",
+              "label": "رابط ملف الفيديو (MP4 / WebM / Stream)",
+              "type": "string",
+              "format": "url",
+              "value": ""
+            },
+            {
+              "id": "videos.poster",
+              "label": "صورة الغلاف (Poster)",
+              "type": "string",
+              "format": "image",
+              "value": ""
+            },
+            {
+              "id": "videos.aspect",
+              "label": "اتجاه الفيديو",
+              "type": "items",
+              "format": "dropdown-list",
+              "value": "vertical",
+              "options": [
+                { "label": "عمودي (9:16 Reels)", "value": "vertical" },
+                { "label": "أفقي (16:9)", "value": "horizontal" }
+              ]
+            },
+            {
+              "id": "videos.placement",
+              "label": "مكان الظهور",
+              "type": "items",
+              "format": "dropdown-list",
+              "value": "both",
+              "options": [
+                { "label": "الرئيسية وصفحة الفيديوهات", "value": "both" },
+                { "label": "الصفحة الرئيسية فقط", "value": "home" },
+                { "label": "صفحة الفيديوهات فقط (/videos)", "value": "videos_page" }
+              ]
+            },
+            {
+              "id": "videos.products",
+              "label": "المنتجات المرتبطة بالفيديو (من كتالوج سلة)",
+              "type": "items",
+              "format": "dropdown-list",
+              "source": "products",
+              "multichoice": true,
+              "value": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sumu-curated-products",
+      "title": {
+        "ar": "صف المنتجات المختارة (الأكثر مبيعاً / وصل حديثاً)",
+        "en": "SUMU Curated Product Row"
+      },
+      "icon": "sicon-star",
+      "path": "home.sumu-curated-products",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار القسم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "المنتجات الأكثر مبيعاً"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف الفرعي",
+          "type": "string",
+          "format": "text",
+          "value": "اختيارات عملاء مقياس الأكثر طلباً"
+        },
+        {
+          "id": "source_type",
+          "label": "نوع التشكيلة المعروضة",
+          "type": "items",
+          "format": "dropdown-list",
+          "value": "best_selling",
+          "options": [
+            { "label": "الأكثر مبيعاً (Best Selling)", "value": "best_selling" },
+            { "label": "وصل حديثاً (New Arrivals)", "value": "latest" },
+            { "label": "العروض والتخفيضات (Offers)", "value": "offers" },
+            { "label": "المختارة والمميزة (Featured)", "value": "featured" }
+          ]
+        },
+        {
+          "id": "limit",
+          "label": "عدد المنتجات المعروضة",
+          "type": "number",
+          "minimum": 2,
+          "maximum": 12,
+          "value": 4
+        },
+        {
+          "id": "cta_text",
+          "label": "نص رابط عرض الكل",
+          "type": "string",
+          "format": "text",
+          "value": "عرض الكل"
+        },
+        {
+          "id": "cta_url",
+          "label": "رابط عرض الكل",
+          "type": "string",
+          "format": "url",
+          "value": "/products"
+        }
+      ]
+    },
+    {
+      "key": "sumu-campaign-banner",
+      "title": {
+        "ar": "بنر إعلاني وحملة موسمية (وسط الصفحة)",
+        "en": "SUMU Mid-Page Seasonal Campaign Banner"
+      },
+      "icon": "sicon-megaphone",
+      "path": "home.sumu-campaign-banner",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار البنر الإعلاني",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "season_preset",
+          "label": "نوع الحملة الموسمية",
+          "type": "items",
+          "format": "dropdown-list",
+          "value": "winter",
+          "options": [
+            { "label": "حملة الشتاء", "value": "winter" },
+            { "label": "حملة رمضان", "value": "ramadan" },
+            { "label": "حملة العيد", "value": "eid" },
+            { "label": "حملة الصيف", "value": "summer" },
+            { "label": "التخفيضات الكبرى", "value": "sale" },
+            { "label": "مخصص", "value": "custom" }
+          ]
+        },
+        {
+          "id": "media_type",
+          "label": "نوع الوسيط الخلفي",
+          "type": "items",
+          "format": "dropdown-list",
+          "value": "image",
+          "options": [
+            { "label": "صورة عالية الدقة", "value": "image" },
+            { "label": "فيديو متحرك", "value": "video" }
+          ]
+        },
+        {
+          "id": "desktop_image",
+          "label": "صورة الحملة للكمبيوتر / الغلاف",
+          "type": "string",
+          "format": "image",
+          "value": ""
+        },
+        {
+          "id": "mobile_image",
+          "label": "صورة مخصصة للجوال (اختياري)",
+          "type": "string",
+          "format": "image",
+          "value": ""
+        },
+        {
+          "id": "desktop_video_url",
+          "label": "رابط فيديو الحملة للكمبيوتر (عند اختيار الفيديو)",
+          "type": "string",
+          "format": "url",
+          "value": ""
+        },
+        {
+          "id": "mobile_video_url",
+          "label": "رابط فيديو الحملة للجوال (اختياري)",
+          "type": "string",
+          "format": "url",
+          "value": ""
+        },
+        {
+          "id": "season_badge",
+          "label": "الشارة أو العنوان التمهيدي للحملة",
+          "type": "string",
+          "format": "text",
+          "value": "مجموعة الشتاء الحصرية"
+        },
+        {
+          "id": "title",
+          "label": "العنوان الرئيسي للبنر",
+          "type": "string",
+          "format": "text",
+          "value": "دفء العود وفخامة الشتاء"
+        },
+        {
+          "id": "subtitle",
+          "label": "النص الترويجي",
+          "type": "string",
+          "format": "textarea",
+          "value": "تشكيلة مختارة من العطور الشرقية والأزياء الشتوية بأسعار موسمية مميزة."
+        },
+        {
+          "id": "cta_text",
+          "label": "نص زر الدعوة لاتخاذ إجراء",
+          "type": "string",
+          "format": "text",
+          "value": "اكتشف الحملة"
+        },
+        {
+          "id": "cta_url",
+          "label": "الرابط عند الضغط على الزر",
+          "type": "string",
+          "format": "url",
+          "value": "/offers"
+        },
+        {
+          "id": "height_size",
+          "label": "ارتفاع البنر الإعلاني",
+          "type": "items",
+          "format": "dropdown-list",
+          "value": "standard",
+          "options": [
+            { "label": "مضغوط", "value": "compact" },
+            { "label": "قياسي", "value": "standard" },
+            { "label": "كبير بارز", "value": "tall" }
+          ]
+        },
+        {
+          "id": "text_alignment",
+          "label": "محاذاة النصوص",
+          "type": "items",
+          "format": "dropdown-list",
+          "value": "start",
+          "options": [
+            { "label": "يمين (RTL)", "value": "start" },
+            { "label": "المنتصف", "value": "center" },
+            { "label": "يسار", "value": "end" }
+          ]
+        },
+        {
+          "id": "overlay_opacity",
+          "label": "شدة طبقة التعتيم (%)",
+          "type": "number",
+          "minimum": 15,
+          "maximum": 85,
+          "value": 52
+        },
+        {
+          "id": "start_date",
+          "label": "تاريخ بدء ظهور الحملة (اختياري YYYY-MM-DD)",
+          "type": "string",
+          "format": "text",
+          "value": ""
+        },
+        {
+          "id": "end_date",
+          "label": "تاريخ انتهاء ظهور الحملة (اختياري YYYY-MM-DD)",
+          "type": "string",
+          "format": "text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "key": "sumu-catalog-grid",
+      "title": {
+        "ar": "شبكة المنتجات التفاعلية (الفلترة والترتيب)",
+        "en": "SUMU Interactive Product Catalog"
+      },
+      "icon": "sicon-shopping-bag",
+      "path": "home.sumu-catalog-grid",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار القسم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "المنتجات المختارة والمميزة"
+        },
+        {
+          "id": "source_type",
+          "label": "مصدر المنتجات",
+          "type": "items",
+          "format": "dropdown-list",
+          "value": "selected",
+          "options": [
+            { "label": "المنتجات المقترحة (Selected)", "value": "selected" },
+            { "label": "المنتجات الجديدة (Latest)", "value": "latest" },
+            { "label": "الأكثر مبيعاً (Best Selling)", "value": "best_selling" },
+            { "label": "العروض والخصومات (Offers)", "value": "offers" },
+            { "label": "الأعلى تقييماً (Top Rated)", "value": "top_rated" }
+          ]
+        },
+        {
+          "id": "limit",
+          "label": "عدد المنتجات المعروضة",
+          "type": "number",
+          "minimum": 4,
+          "maximum": 24,
+          "value": 8
+        },
+        {
+          "id": "show_filters",
+          "label": "تفعيل التصفية حسب التصنيف",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "show_sort",
+          "label": "تفعيل الترتيب (السعر، التقييم، الأكثر تميزاً)",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        }
+      ]
+    },
+    {
+      "key": "sumu-photo-reviews",
+      "title": {
+        "ar": "آراء العملاء وتقييماتهم",
+        "en": "SUMU Customer Reviews"
+      },
+      "icon": "sicon-star",
+      "path": "home.sumu-photo-reviews",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار القسم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "آراء العملاء وتقييماتهم"
+        },
+        {
+          "id": "subtitle",
+          "label": "الوصف الفرعي",
+          "type": "string",
+          "format": "text",
+          "value": "تجارب موثقة من عملاء المتجر"
+        },
+        {
+          "id": "show_verified_badge",
+          "label": "إظهار شارة مشتري موثق",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "show_city",
+          "label": "إظهار مدينة العميل",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "show_product_link",
+          "label": "إظهار اسم المنتج المرتبط بالتقييم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        }
+      ]
+    },
+    {
+      "key": "sumu-faq",
+      "title": {
+        "ar": "الأسئلة الشائعة",
+        "en": "SUMU FAQ"
+      },
+      "icon": "sicon-help-circle",
+      "path": "home.sumu-faq",
+      "fields": [
+        {
+          "id": "is_visible",
+          "label": "إظهار القسم",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "title",
+          "label": "عنوان القسم",
+          "type": "string",
+          "format": "text",
+          "value": "الأسئلة الشائعة"
+        },
+        {
+          "id": "items",
+          "label": "قائمة الأسئلة",
+          "type": "collection",
+          "item_label": "سؤال وجواب",
+          "minLength": 1,
+          "maxLength": 12,
+          "fields": [
+            {
+              "id": "items.question",
+              "label": "السؤال",
+              "type": "string",
+              "format": "text",
+              "value": "ما هي مدة التوصيل والشحن؟"
+            },
+            {
+              "id": "items.answer",
+              "label": "الإجابة",
+              "type": "string",
+              "format": "textarea",
+              "value": "يتم تجهيز الطلب خلال 24 ساعة ويصل خلال 2 إلى 4 أيام عمل داخل المملكة."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

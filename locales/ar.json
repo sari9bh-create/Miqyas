@@ -1,0 +1,64 @@
+{
+  "theme": {
+    "name": "مقياس",
+    "tagline": "تجربة تسوق فاخرة"
+  },
+  "common": {
+    "home": "الرئيسية",
+    "products": "المنتجات",
+    "offers": "العروض",
+    "videos": "تسوّق بالفيديو",
+    "cart": "السلة",
+    "wishlist": "المفضلة",
+    "search": "البحث في المتجر",
+    "account": "حسابي",
+    "currency": "العملة",
+    "view_all": "عرض الكل",
+    "add_to_cart": "أضف إلى السلة",
+    "buy_now": "اشترِ الآن",
+    "quick_view": "معاينة سريعة",
+    "out_of_stock": "نفد المخزون",
+    "in_stock": "متوفر",
+    "close": "إغلاق",
+    "featured": "الأكثر تميزاً",
+    "new_arrivals": "وصل حديثاً",
+    "best_sellers": "الأكثر مبيعاً",
+    "recommended": "المنتجات المختارة",
+    "menu": "القائمة",
+    "search_menu_placeholder": "ابحث عن منتج أو تصنيف..."
+  },
+  "hero": {
+    "unmute": "تشغيل الصوت",
+    "mute": "كتم الصوت",
+    "prev_slide": "الشريحة السابقة",
+    "next_slide": "الشريحة التالية"
+  },
+  "videos": {
+    "page_title": "تسوّق بالفيديو",
+    "page_subtitle": "تجربة تسوق تفاعلية عبر الفيديو المرتبط مباشرة بمنتجات المتجر",
+    "shoppable_badge": "فيديو قابل للتسوق",
+    "products_in_video": "المنتجات في هذا الفيديو",
+    "select_options": "اختر المواصفات وأضف للسلة",
+    "go_to_product": "عرض صفحة المنتج",
+    "empty": "لا توجد فيديوهات متاحة حالياً"
+  },
+  "cart": {
+    "title": "سلة المشتريات",
+    "empty": "سلة المشتريات فارغة حالياً",
+    "back_to_shop": "العودة للتسوق",
+    "free_shipping_unlocked": "مبروك! حصلت على شحن مجاني",
+    "free_shipping_remaining": "أضف بقيمة {{amount}} للحصول على الشحن المجاني",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "total": "الإجمالي النهائي",
+    "checkout": "متابعة الشراء",
+    "view_cart": "عرض السلة",
+    "coupon_placeholder": "أدخل كوبون الخصم",
+    "apply_coupon": "تطبيق"
+  },
+  "bundle": {
+    "selected": "المختار",
+    "add_bundle": "إضافة الباقة للسلة",
+    "max_items": "الحد الأقصى للباقة 3 منتجات"
+  }
+}
